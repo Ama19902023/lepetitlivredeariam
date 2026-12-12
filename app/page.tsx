@@ -22,7 +22,7 @@ const products: Product[] = [
     subtitle:
       "Un cahier ludique pour découvrir, manipuler et apprendre.",
     age: "À partir de 18 mois",
-    image: "/products/busy-book-18-mois.png",
+    image: "/products/busy-book-nouveau.jpeg",
     badge: "Dès 18 mois",
     href: "/produits/mon-busy-book",
   },
@@ -47,6 +47,17 @@ const products: Product[] = [
     secondImage: "/products/petite-section-interieur.jpg",
     badge: "3 - 4 ans",
     href: "/produits/mon-cahier-d-activites-petite-section",
+  },
+  {
+    id: 7,
+    title: "Mon cahier d'activités Moyenne Section",
+    subtitle:
+      "Des activités ludiques et éducatives pour accompagner les apprentissages de Moyenne Section.",
+    age: "4 - 5 ans",
+    image: "/products/moyenne-section-4-5-ans.jpeg",
+    secondImage: "/products/moyenne-section-interieur.jpeg",
+    badge: "4 - 5 ans",
+    href: "/produits/mon-cahier-d-activites-moyenne-section",
   },
   {
     id: 4,
@@ -247,16 +258,20 @@ export default function Home() {
                 href: "/produits/mon-premier-imagier",
               },
               {
+                label: "Petite Section",
+                href: "/produits/mon-cahier-d-activites-petite-section",
+              },
+              {
+                label: "Moyenne Section",
+                href: "/produits/mon-cahier-d-activites-moyenne-section",
+              },
+              {
                 label: "Fruits & légumes",
                 href: "/produits/mon-premier-imagier-fruits-legumes",
               },
               {
                 label: "Animaux & véhicules",
                 href: "/produits/mon-premier-imagier-animaux-vehicules",
-              },
-              {
-                label: "Petite Section",
-                href: "/produits/mon-cahier-d-activites-petite-section",
               },
               {
                 label: "Imagier interactif",

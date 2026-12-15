@@ -233,6 +233,17 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
         <section className="ariamStory" id="univers">
           <p className="eyebrow">NOTRE UNIVERS</p>
           <h2>Observer, choisir, recommencer</h2>
+          <figure style={{margin:"1.25rem auto",maxWidth:420}}>
+            <video controls playsInline preload="none" poster="/ariam.jpg" width="480" height="480"
+              aria-label="Une minute d’activités en famille, vidéo sans son" aria-describedby="demo-description"
+              style={{display:"block",width:"100%",height:"auto",borderRadius:18,background:"#eee9dd"}}>
+              <source src="/ariam.mp4" type="video/mp4"/>
+              <a href="/ariam.mp4">Ouvrir la vidéo</a>
+            </video>
+            <figcaption id="demo-description" style={{marginTop:12,lineHeight:1.55}}>
+              En une minute, regardez un enfant associer les formes et les couleurs et s’exercer à tracer des chiffres et des lettres.
+            </figcaption>
+          </figure>
           <p>Dans un imagier, on cherche ensemble un animal familier. Avec le Busy Book, on détache une pièce et on lui trouve sa place. En maternelle, on explore les lettres et les quantités. Chaque cahier propose une nouvelle façon de jouer ensemble.</p>
           <Link href="/produits/mon-busy-book">Découvrir les 28 activités du Busy Book →</Link>
         </section>

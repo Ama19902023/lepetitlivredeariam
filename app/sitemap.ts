@@ -55,7 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     { url: baseUrl + "/conseils" },
     ...guides.map(({slug}) => ({url: baseUrl + "/conseils/" + slug})),
-    // PAGES D'INFORMATION
+    // PAGES D’INFORMATION
+    { url: baseUrl + "/notre-histoire" },
     {
       url: `${baseUrl}/livraison`,
       changeFrequency: "monthly",

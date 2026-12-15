@@ -246,6 +246,7 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
             </figcaption>
           </figure>
           <p>Dans un imagier, on cherche ensemble un animal familier. Avec le Busy Book, on détache une pièce et on lui trouve sa place. En maternelle, on explore les lettres et les quantités. Chaque cahier propose une nouvelle façon de jouer ensemble.</p>
+          <p><Link href="/notre-histoire">Lire notre histoire →</Link></p>
           <Link href="/produits/mon-busy-book">Découvrir les 28 activités du Busy Book →</Link>
         </section>
       </main>
@@ -350,6 +351,9 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
                 label: "Instagram",
                 href: "https://www.instagram.com/les_cahiers_de_ariam/",
                 external: true,
+              },
+              {
+                label: "Notre histoire", href: "/notre-histoire",
               },
               {
                 label: "Conseils aux parents", href: "/conseils",

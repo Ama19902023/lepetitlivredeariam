@@ -5,7 +5,7 @@ const HANDLE = "mon-cahier-dactivites-moyenne-section";
 
 export const metadata = {
   title:
-    "Mon cahier d'activités Moyenne Section 4-5 ans | Les cahiers d’Ariam",
+    "Mon cahier d'activités Moyenne Section 4-5 ans",
   description:
     "Découvrez Mon cahier d'activités Moyenne Section pour les enfants de 4 à 5 ans : graphisme, lettres, chiffres, logique, émotions et découverte du monde.",
 };
@@ -21,7 +21,7 @@ export default async function MoyenneSectionPage() {
     ? Number(product.variantId)
     : null;
 
-  const stock = 5;
+  const stock = product?.inventoryQuantity ?? 0;
 
   return (
     <main

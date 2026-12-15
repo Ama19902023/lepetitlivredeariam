@@ -1,0 +1,28 @@
+.page{color:#403228;background:white;font:16px/1.6 Arial,sans-serif;overflow-wrap:anywhere}
+.page a{color:#345841;text-decoration:underline;text-underline-offset:4px}
+.page nav,.grid,.bottom{width:min(1160px,calc(100% - 40px));margin:auto}
+.page nav,.bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 0}
+.page nav{border-bottom:1px solid #e8dfd5;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(28px,5vw,76px);padding:48px 0}
+.grid>*{min-width:0}
+.page h1,.page h2,.page h3,.price{font:400 clamp(30px,3vw,42px)/1.14 Georgia,serif;margin:12px 0 18px}
+.page h1{font-size:clamp(35px,4.2vw,58px)}
+.page h3{font-size:26px}
+.page p{margin:12px 0;color:#685447}
+.page small{color:#83513d;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase}
+.price{font-size:32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:22px 0 8px}
+.price span{font:600 14px Arial,sans-serif;color:#375942}
+.gallery img{max-width:100%}
+.gallery>a{display:block;text-align:center;font-size:14px}
+.gallery>a img{display:block;width:100%;max-height:520px;object-fit:contain;margin-bottom:10px}
+.tint{background:#faf6ee}
+.board{border:1px solid #e2d9cb;border-radius:22px;padding:clamp(16px,3vw,34px);background:white}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.board button,.bottom a:first-child{cursor:pointer;color:#345841;border:1px solid #57725e;border-radius:20px;padding:12px 16px;font-weight:600;background:white;min-height:44px}
+.choices button{font-size:19px}
+.board button[aria-pressed=true],.bottom a:first-child{background:#375942;color:white;text-decoration:none}
+.board .next{border:0;padding:8px 0;text-decoration:underline}
+.page details{padding:14px 0;border-bottom:1px solid #ded5c9}
+.page summary{cursor:pointer;font-weight:600}
+.bottom{border-top:1px solid #e8dfd5;padding-bottom:38px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 0}.gallery>div:first-child{flex-direction:column-reverse;align-items:stretch!important;gap:10px!important}.gallery>div:first-child>div:first-child{flex-direction:row!important;width:auto!important}.gallery>div:first-child>div:first-child button{width:64px!important;height:64px!important}.gallery>a img,.gallery>div:first-child>div:last-child img{max-height:340px;object-fit:contain}.page nav{padding:14px 0}.bottom a:first-child{width:100%;text-align:center}}

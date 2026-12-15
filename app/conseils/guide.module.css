@@ -1,0 +1,29 @@
+.wrap{max-width:1080px;margin:auto;padding:0 clamp(16px,4vw,48px);color:#40372d;font:17px/1.65 system-ui,sans-serif}
+.wrap header,.wrap footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0;border-bottom:1px solid #e6e2d9;font-size:15px}
+.wrap footer{border-top:1px solid #e6e2d9;margin-top:48px}
+.wrap header a:first-child{font: bold clamp(17px,3vw,26px) Georgia,serif}
+.wrap a,.wrap strong{color:#365744;font-weight:600}
+.wrap a:hover,.wrap a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.wrap h1,.wrap h2{color:#314f3e;line-height:1.16;font-family:Georgia,serif;text-wrap:balance;letter-spacing:-.02em;margin:12px 0 16px}
+.wrap h1{font-size:clamp(32px,5vw,54px)}
+.wrap h2{font-size:clamp(24px,3vw,30px)}
+.wrap small{font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#685233}
+.wrap span{font-size:28px;vertical-align:middle;margin-right:8px}
+.wrap p{margin:0;color:#453f37;font-weight:400}
+.intro{padding:clamp(24px,4vw,46px) 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.card,.article aside{border-radius:22px;padding:clamp(20px,3vw,32px);background:#eff4ed}
+.card{display:flex;flex-direction:column;align-items:flex-start}
+.card:nth-child(3n+2){background:#fff5df}
+.card:nth-child(3n){background:#f9eee8}
+.card strong{margin-top:auto;padding-top:20px}
+.wrap .card:hover{text-decoration:none;box-shadow:inset 0 0 0 2px #698270}
+.article{max-width:710px;margin:28px auto}
+.article section{margin-bottom:36px}
+.article section h2{display:flex;align-items:baseline;gap:12px}
+.article b{font:600 16px/34px system-ui;flex:none;width:34px;text-align:center;border-radius:50%;background:#ffedc5}
+.article aside{margin:0 0 36px}
+.article aside h2{margin-top:0}
+.article .button{display:inline-block;background:#395b46;color:white;border-radius:28px;padding:12px 21px;margin-top:18px}
+.more{border-top:1px solid #e6e2d9;padding-top:24px;display:grid;gap:8px}
+@media(max-width:500px){.wrap{font-size:16px}.wrap header{font-size:13px}.wrap header a:last-child{white-space:nowrap}}

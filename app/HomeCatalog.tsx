@@ -164,6 +164,7 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
           <a href="#collection" onClick={() => {setQuery(""); setAge("");}}>Nos cahiers</a>
           <a href="#ages">Par âge</a>
           <a href="#univers">Notre univers</a>
+          <Link href="/conseils">Conseils</Link>
           <Link href="/contact">Contact</Link>
         </nav>
         {searchOpen && (
@@ -349,6 +350,9 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
                 label: "Instagram",
                 href: "https://www.instagram.com/les_cahiers_de_ariam/",
                 external: true,
+              },
+              {
+                label: "Conseils aux parents", href: "/conseils",
               },
               {
                 label: "FAQ",

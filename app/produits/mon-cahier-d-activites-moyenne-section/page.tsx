@@ -24,7 +24,7 @@ export default async function MoyenneSectionPage() {
   const stock = product?.inventoryQuantity ?? 0;
 
   return (
-    <main
+    <main className="ariamDetail"
       style={{
         minHeight: "100vh",
         background: "#fff",
@@ -51,7 +51,7 @@ export default async function MoyenneSectionPage() {
           ← Retour à l’accueil
         </a>
 
-        <div
+        <div className="ariamDetailGrid"
           style={{
             display: "grid",
             gridTemplateColumns:

@@ -32,7 +32,7 @@ export default async function BusyBookPage() {
     shopifyProduct?.inventoryQuantity ?? 0;
 
   return (
-    <main>
+    <main className="ariamDetail">
       {/* RETOUR */}
       <section
         style={{
@@ -67,7 +67,7 @@ export default async function BusyBookPage() {
           background: "#fff",
         }}
       >
-        <div
+        <div className="ariamDetailGrid"
           style={{
             width: "min(1320px, calc(100% - 40px))",
             margin: "0 auto",
@@ -222,7 +222,7 @@ export default async function BusyBookPage() {
           background: "#fff",
         }}
       >
-        <div
+        <div className="ariamDetailGrid"
           style={{
             width: "min(1100px, calc(100% - 40px))",
             margin: "0 auto",
@@ -308,7 +308,7 @@ export default async function BusyBookPage() {
           background: "#faf8f5",
         }}
       >
-        <div
+        <div className="ariamDetailGrid"
           style={{
             width: "min(1100px, calc(100% - 40px))",
             margin: "0 auto",

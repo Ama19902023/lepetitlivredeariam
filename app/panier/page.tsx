@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackCart } from "../components/analytics";
 import Link from "next/link";
 import { useCart } from "@/app/components/CartProvider";
 
@@ -105,6 +106,7 @@ export default function CartPage() {
       const data = await response.json();
 
       if (!response.ok || !data.ok || !data.checkoutUrl) throw new Error();
+      trackCart("begin_checkout", items);
       window.location.assign(data.checkoutUrl);
     } catch {
       setPending(false);
@@ -208,7 +210,7 @@ export default function CartPage() {
           </div>
         )}
 
-        <div
+        <div className="ariamCartGrid"
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 340px",
@@ -219,7 +221,7 @@ export default function CartPage() {
           <div>
             {items.map((item) => (
               <article
-                key={item.variantId}
+                key={item.variantId} className="ariamCartRow"
                 style={{
                   display: "grid",
                   gridTemplateColumns: "130px 1fr",

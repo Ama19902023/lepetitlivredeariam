@@ -99,8 +99,10 @@ function normalize(value: string) {
 
 export default function HomeCatalog({ prices, preview }: { prices: Prices; preview: boolean }) {
   const [query, setQuery] = useState("");
+  const [age, setAge] = useState("");
   const terms = normalize(query.trim()).split(/\s+/);
   const matches = products.filter(p => {
+    if (age && p.age !== age) return false;
     const content = normalize([p.title, p.age, p.subtitle].join(" "));
     return terms.every(term => content.includes(term));
   });
@@ -108,6 +110,7 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
 
   return (
     <>
+      <div className="shippingNote">Livraison offerte dès 49 € en France</div>
       <header className="siteHeader">
         <div className="headerInner">
           <div className="headerSpacer" />
@@ -142,6 +145,13 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
           </div>
         </div>
 
+        <nav className="ariamMenu" aria-label="Navigation principale">
+          <a href="#collection" onClick={() => {setQuery(""); setAge("");}}>Nos cahiers</a>
+          <a href="#ages">Par âge</a>
+          <Link href="/livraison">Livraison</Link>
+          <Link href="/faq">FAQ</Link>
+          <Link href="/contact">Contact</Link>
+        </nav>
         {searchOpen && (
           <div className="searchPanel">
             <div className="searchPanelInner">
@@ -167,35 +177,7 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
         )}
       </header>
 
-      <section className="benefitsBar">
-        <div className="benefitsGrid">
-          <Benefit
-            number="01"
-            title="APPRENDRE EN JOUANT"
-            text="Des activités pensées pour les enfants"
-          />
-
-          <Benefit
-            number="02"
-            title="ADAPTÉ À CHAQUE ÂGE"
-            text="Des supports dès 12 mois"
-          />
-
-          <Benefit
-            number="03"
-            title="MANIPULER & DÉCOUVRIR"
-            text="Pour favoriser l’autonomie"
-          />
-
-          <Benefit
-            number="04"
-            title="CRÉÉ AVEC SOIN"
-            text="Une sélection pédagogique"
-          />
-        </div>
-      </section>
-
-      <main>
+      <main id="collection">
         <section className="productsSection">
           <div className="container">
             <div className="sectionHeading">
@@ -203,11 +185,16 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
 
               <h1>Nos cahiers</h1>
 
-              <p style={{ color: "#604f43", marginTop: 12 }}>
-                Livraison offerte dès 49 € en France
-              </p>
+              <div id="ages" role="group" aria-label="Filtrer par âge" className="ageChoices">
+                {["", "Dès 12 mois", "À partir de 18 mois", "3 - 4 ans", "4 - 5 ans"].map(value =>
+                  <button type="button" key={value} aria-pressed={age === value}
+                    onClick={() => { setAge(value); if (!value) setQuery(""); }}>
+                    {value === "À partir de 18 mois" ? "Dès 18 mois" : value || "Tout voir"}
+                  </button>
+                )}
+              </div>
               {preview && <p>Prévisualisation · Prix indicatifs, achats désactivés</p>}
-              {query && <p role="status">{matches.length === 0 ? "Aucun résultat. Essaie un âge ou un autre mot." : matches.length + " résultat(s)"}</p>}
+              {(query || age) && <p role="status">{matches.length === 0 ? "Aucun résultat. Essaie un âge ou un autre mot." : matches.length + " résultat(s)"}</p>}
             </div>
 
             <div className="realProductGrid">
@@ -366,27 +353,6 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
         </div>
       </footer>
     </>
-  );
-}
-
-function Benefit({
-  number,
-  title,
-  text,
-}: {
-  number: string;
-  title: string;
-  text: string;
-}) {
-  return (
-    <div className="benefitItem">
-      <div className="benefitNumber">{number}</div>
-
-      <div>
-        <h2>{title}</h2>
-        <p>{text}</p>
-      </div>
-    </div>
   );
 }
 

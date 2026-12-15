@@ -34,7 +34,7 @@ export default async function PetiteSectionPage() {
     shopifyProduct?.inventoryQuantity ?? 0;
 
   return (
-    <main>
+    <main className="ariamDetail">
       <section
         style={{
           padding: "30px 0",
@@ -67,7 +67,7 @@ export default async function PetiteSectionPage() {
           background: "#fff",
         }}
       >
-        <div
+        <div className="ariamDetailGrid"
           style={{
             width: "min(1320px, calc(100% - 40px))",
             margin: "0 auto",
@@ -196,7 +196,7 @@ export default async function PetiteSectionPage() {
           background: "#fff",
         }}
       >
-        <div
+        <div className="ariamDetailGrid"
           style={{
             width: "min(1100px, calc(100% - 40px))",
             margin: "0 auto",

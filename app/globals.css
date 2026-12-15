@@ -742,3 +742,42 @@ input {
     grid-template-columns: 1fr;
   }
 }
+
+.shippingNote { text-align:center; background:#405947; color:white; padding:9px 12px; font-size:14px; }
+.headerInner { min-height:0; padding:6px 4%; }
+.siteLogo { width:104px; }
+.ariamMenu, .ageChoices { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.ariamMenu { justify-content:center; gap:0 24px; }
+.ariamMenu a { padding:13px 5px; color:#403228; text-decoration:none; }
+.ariamMenu a:hover { text-decoration:underline; }
+.productsSection { padding:34px 0 56px; }
+.sectionHeading { margin-bottom:22px; }
+.sectionHeading h1 { font-size:clamp(36px,4vw,54px); }
+.ageChoices { margin:20px 0 12px; }
+.ageChoices button { border:1px solid #bba99b; border-radius:24px; padding:10px 17px; min-height:44px; cursor:pointer; background:#fff; color:#493b32; font:inherit; }
+.ageChoices button[aria-pressed=true] { color:#fff; background:#405947; border-color:#405947; }
+.ageChoices button:hover { border-color:#405947; }
+@media(max-width:900px) {
+  .ariamDetailGrid, .ariamCartGrid { grid-template-columns:minmax(0,1fr) !important; gap:24px !important; }
+  .ariamDetailGrid > *, .ariamCartGrid > * { min-width:0; position:static !important; }
+  .ariamDetail > section { padding-block:22px !important; }
+  .ariamDetail h1, .ariamCartGrid h2 { overflow-wrap:anywhere; font-size:clamp(28px,6vw,40px) !important; }
+  .ariamDetail img { max-width:100%; }
+}
+@media(max-width:600px) {
+  .siteLogo { width:80px; }
+  .headerInner { padding:5px 12px; grid-template-columns:auto 1fr; }
+  .headerSpacer { display:none; }
+  .ariamMenu { font-size:14px; gap:0 8px; }
+  .ariamMenu a { padding:14px 3px; }
+  .ageChoices button { padding:8px 12px; font-size:14px; }
+  .productsSection { padding-top:24px; }
+  .realProductGrid { gap:32px; }
+  .productInfo { padding-top:12px; }
+  .ariamCartRow { grid-template-columns:minmax(0,1fr) !important; gap:12px !important; }
+  .ariamCartRow div { flex-wrap:wrap; min-width:0; }
+}
+
+.ariamConsent { position:fixed; z-index:100; bottom:12px; left:12px; width:min(430px,calc(100% - 24px)); padding:18px; border:1px solid #d6ccbf; background:white; color:#403228; box-shadow:0 6px 30px #40322822; border-radius:12px; line-height:1.45; font-size:14px; }
+.ariamConsent button,.ariamPreferences { background:white;color:#403228;border:1px solid #a69282;border-radius:20px;cursor:pointer;padding:10px 18px;margin:12px 8px 0 0; }
+.ariamPreferences { display:block;margin:16px auto;font-size:13px; }

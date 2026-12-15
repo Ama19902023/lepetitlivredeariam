@@ -107,7 +107,7 @@ export default function CartPage() {
       const data = await response.json();
 
       if (!response.ok || !data.ok || !data.checkoutUrl) throw new Error();
-      trackCart("begin_checkout", items);
+      await trackCart("begin_checkout", items);
       window.location.assign(data.checkoutUrl);
     } catch {
       setPending(false);

@@ -1,3 +1,4 @@
+import Sample from "./Sample";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProductGallery from "@/app/components/ProductGallery";
@@ -10,7 +11,7 @@ import {
 export const metadata: Metadata = {
   title: "Mon Busy Book dès 18 mois",
   description:
-    "Découvrez Mon Busy Book des Cahiers d’Ariam, un cahier éducatif et ludique dès 18 mois pour apprendre en manipulant, développer la motricité fine et favoriser l'autonomie.",
+    "Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Découvrez les pages du cahier et essayez le jeu des véhicules avec votre enfant.",
   alternates: {
     canonical: "/produits/mon-busy-book",
   },
@@ -55,15 +56,16 @@ export default async function BusyBookPage() {
               textDecoration: "none",
             }}
           >
-            ← Retour à l’accueil
+            ← Tous les cahiers
           </Link>
+          <Link href="/panier" style={{float:"right",fontWeight:600,color:"#385444"}}>Mon panier →</Link>
         </div>
       </section>
 
       {/* PRODUIT */}
       <section
         style={{
-          padding: "70px 0 90px",
+          padding: "36px 0 48px",
           background: "#fff",
         }}
       >
@@ -98,7 +100,7 @@ export default async function BusyBookPage() {
           </div>
 
           {/* INFOS PRODUIT */}
-          <div>
+          <div id="choisir" style={{scrollMarginTop:20}}>
             <span
               style={{
                 display: "block",
@@ -110,7 +112,7 @@ export default async function BusyBookPage() {
                 textTransform: "uppercase",
               }}
             >
-              Dès 18 mois
+              Dès 18 mois · 28 activités
             </span>
 
             <h1
@@ -134,9 +136,11 @@ export default async function BusyBookPage() {
                 lineHeight: 1.8,
               }}
             >
-              Où va le bateau ? Sur l’eau ! Dès 18 mois, votre enfant
-              observe les images et place les pièces avec vous. Explorez
-              ensemble 28 activités autour des formes, des couleurs et des animaux.
+              Un bateau à poser sur l’eau, une couleur à retrouver, un animal à reconnaître…
+              Votre enfant choisit une pièce, cherche sa place et recommence à son rythme.
+            </p>
+            <p style={{marginTop:12}}>
+              <a href="#essai" style={{color:"#365a46",fontWeight:700,textDecoration:"underline"}}>Essayer le jeu des véhicules ↓</a>
             </p>
 
             <div
@@ -178,12 +182,12 @@ export default async function BusyBookPage() {
                   ? `En stock — ${stock} disponible${
                       stock > 1 ? "s" : ""
                     }`
-                  : "Rupture de stock"}
+                  : shopifyProduct ? "Rupture de stock" : "Disponibilité à vérifier"}
               </div>
             </div>
 
             {/* PANIER */}
-            <AddToCartButton
+            {shopifyProduct?.variantId && numericPrice > 0 ? <AddToCartButton
               variantId={
                 shopifyProduct?.variantId ?? null
               }
@@ -192,7 +196,7 @@ export default async function BusyBookPage() {
               price={numericPrice}
               image="/products/busy-book-18-mois.png"
               stock={stock}
-            />
+            /> : <p style={{marginTop:18}}>Commande momentanément indisponible. <Link href="/contact"><u>Nous contacter</u></Link></p>}
 
             <div
               style={{
@@ -211,176 +215,41 @@ export default async function BusyBookPage() {
         </div>
       </section>
 
-      {/* SECTION DESCRIPTION */}
-      <section
-        style={{
-          padding: "80px 0",
-          borderTop: "1px solid #eee7df",
-          background: "#fff",
-        }}
-      >
-        <div className="ariamDetailGrid"
-          style={{
-            width: "min(1100px, calc(100% - 40px))",
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "60px",
-            alignItems: "center",
-          }}
-        >
-          <div>
-            <span
-              style={{
-                display: "block",
-                marginBottom: "12px",
-                color: "#bd7c67",
-                fontSize: "11px",
-                fontWeight: 700,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-              }}
-            >
-              Apprendre en manipulant
-            </span>
-
-            <h2
-              style={{
-                margin: 0,
-                fontFamily: "Georgia, serif",
-                fontSize: "clamp(36px, 4vw, 52px)",
-                fontWeight: 400,
-                lineHeight: 1.15,
-                color: "#403228",
-              }}
-            >
-              28 activités pour découvrir et apprendre
-            </h2>
-
-            <p
-              style={{
-                marginTop: "22px",
-                color: "#756359",
-                fontSize: "17px",
-                lineHeight: 1.9,
-              }}
-            >
-              Mon Busy Book propose des activités variées pour
-              travailler l’observation, l’association, les formes,
-              les couleurs, les animaux, les objets du quotidien
-              et les premières notions.
-            </p>
-
-            <p
-              style={{
-                marginTop: "18px",
-                color: "#756359",
-                fontSize: "17px",
-                lineHeight: 1.9,
-              }}
-            >
-              Les éléments à manipuler rendent l’apprentissage plus
-              concret et permettent à l’enfant de participer
-              activement à chaque activité.
-            </p>
-          </div>
-
-          <img
-            src="/products/busy-book-activites.jpg"
-            alt="Aperçu des activités du Busy Book"
-            style={{
-              width: "100%",
-              display: "block",
-              objectFit: "contain",
-            }}
-          />
+      
+      <section id="essai" style={{background:"#faf6ee",padding:"60px 0",color:"#403228",lineHeight:1.55}}>
+        <div className="ariamDetailGrid" style={{maxWidth:1080,width:"calc(100% - 40px)",margin:"auto",display:"grid",gridTemplateColumns:"1fr 1.15fr",alignItems:"center",gap:60}}>
+          <img src="/products/busy-book-vehicules.png" alt="La page des véhicules avec un avion, un bateau et une voiture" style={{width:"100%",maxHeight:490,objectFit:"contain",borderRadius:18}}/>
+          <Sample/>
         </div>
       </section>
-
-      {/* SECTION MANIPULATION */}
-      <section
-        style={{
-          padding: "80px 0",
-          borderTop: "1px solid #eee7df",
-          background: "#faf8f5",
-        }}
-      >
-        <div className="ariamDetailGrid"
-          style={{
-            width: "min(1100px, calc(100% - 40px))",
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "60px",
-            alignItems: "center",
-          }}
-        >
-          <img
-            src="/products/busy-book-vehicules.png"
-            alt="Enfant manipulant une activité du Busy Book"
-            style={{
-              width: "100%",
-              display: "block",
-              objectFit: "contain",
-            }}
-          />
-
+      <section style={{padding:"64px 0",color:"#403228",lineHeight:1.6}}>
+        <div className="ariamDetailGrid" style={{maxWidth:1080,width:"calc(100% - 40px)",margin:"auto",display:"grid",gridTemplateColumns:"1fr 1fr",alignItems:"center",gap:48}}>
           <div>
-            <span
-              style={{
-                display: "block",
-                marginBottom: "12px",
-                color: "#bd7c67",
-                fontSize: "11px",
-                fontWeight: 700,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-              }}
-            >
-              Manipuler et comprendre
-            </span>
-
-            <h2
-              style={{
-                margin: 0,
-                fontFamily: "Georgia, serif",
-                fontSize: "clamp(36px, 4vw, 52px)",
-                fontWeight: 400,
-                lineHeight: 1.15,
-                color: "#403228",
-              }}
-            >
-              Une approche ludique et interactive
-            </h2>
-
-            <p
-              style={{
-                marginTop: "22px",
-                color: "#756359",
-                fontSize: "17px",
-                lineHeight: 1.9,
-              }}
-            >
-              L’enfant observe, choisit puis place les éléments sur
-              la bonne zone. Cette manipulation favorise la
-              concentration, la coordination œil-main et la
-              motricité fine.
-            </p>
-
-            <div
-              style={{
-                marginTop: "28px",
-                display: "grid",
-                gap: "12px",
-                color: "#5f4f44",
-                fontSize: "15px",
-              }}
-            >
-              <div>✓ Observer et reconnaître</div>
-              <div>✓ Associer les éléments</div>
-              <div>✓ Manipuler avec précision</div>
-              <div>✓ Apprendre à son rythme</div>
-            </div>
+            <h2 style={{font:"normal clamp(30px,4vw,44px)/1.16 Georgia,serif"}}>Un aperçu des 28 activités</h2>
+            <p style={{margin:"16px 0"}}>Pour commencer, présentez deux pièces à votre enfant. Invitez-le à en choisir une, puis à retrouver la même forme ou la même couleur sur la page.</p>
+            <p>Pour varier le jeu, inversez les rôles. À lui de vous montrer une image et à vous de la nommer !</p>
+          </div>
+          <a href="/products/busy-book-activites.jpg" target="_blank" rel="noopener" style={{textAlign:"center"}}>
+            <img loading="lazy" src="/products/busy-book-activites.jpg" alt="Exemples de pages sur les animaux, les couleurs et les formes" style={{width:"100%",display:"block",marginBottom:10}}/>
+            <u>Agrandir les pages dans un nouvel onglet</u>
+          </a>
+        </div>
+      </section>
+      <section style={{background:"#f8f6f1",padding:"48px 0",color:"#403228",lineHeight:1.6}}>
+        <div style={{maxWidth:790,width:"calc(100% - 40px)",margin:"auto"}}>
+          <h2 style={{font:"normal 34px Georgia,serif",marginBottom:20}}>Avant de choisir</h2>
+          {[
+            ["À partir de quel âge ?", "Dès 18 mois, avec un adulte. Commencez par une seule page et accompagnez votre enfant pendant la manipulation des pièces."],
+            ["Quelle différence avec un imagier ?", "Dans un imagier classique, on pointe et on nomme les images. Ici, votre enfant déplace aussi les pièces pour les associer aux illustrations."],
+            ["Combien coûte la livraison en France ?", "La livraison standard coûte 4,90 €. Elle est offerte dès 49 € d’achat. Le total est confirmé au paiement."],
+          ].map(([question,reply])=><details key={question} style={{padding:"16px 0",borderTop:"1px solid #dcd5c9"}}>
+            <summary style={{cursor:"pointer",fontWeight:700}}>{question}</summary><p style={{marginTop:12}}>{reply}</p>
+          </details>)}
+          <div style={{marginTop:24,display:"flex",gap:22,alignItems:"center",flexWrap:"wrap"}}>
+            <a href="#choisir" style={{display:"inline-block",background:"#375942",color:"#fff",padding:"14px 22px",borderRadius:28,fontWeight:700}}>
+              {stock>0 && numericPrice>0 ? "Choisir Mon Busy Book · "+price : "Voir la disponibilité"}
+            </a>
+            <Link href="/contact"><u>Poser une question</u></Link>
           </div>
         </div>
       </section>

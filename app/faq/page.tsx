@@ -1,3 +1,26 @@
+export const metadata = {
+  "title": "Questions fréquentes sur nos cahiers",
+  "description": "Quel cahier choisir selon l’âge de votre enfant ? Retrouvez les réponses aux questions des parents.",
+  "alternates": {
+    "canonical": "/faq"
+  },
+  "openGraph": {
+    "title": "Questions fréquentes sur nos cahiers",
+    "description": "Quel cahier choisir selon l’âge de votre enfant ? Retrouvez les réponses aux questions des parents.",
+    "url": "/faq",
+    "images": [
+      "/logo-ariam.jpeg"
+    ]
+  },
+  "twitter": {
+    "title": "Questions fréquentes sur nos cahiers",
+    "description": "Quel cahier choisir selon l’âge de votre enfant ? Retrouvez les réponses aux questions des parents.",
+    "images": [
+      "/logo-ariam.jpeg"
+    ]
+  }
+};
+
 import Link from "next/link";
 
 const questions = [

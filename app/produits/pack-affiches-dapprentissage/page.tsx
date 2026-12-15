@@ -3,11 +3,13 @@ import Discovery from "@/app/components/Discovery";
 export const metadata = {
   title: "Pack affiches d’apprentissage | Affiches éducatives",
   description: "Des repères visuels à regarder chaque jour. Utilisez les affiches pour retrouver une couleur, reconnaître une lettre ou compter les objets qui vous entourent.",
+  openGraph: {"title":"Pack affiches d’apprentissage | Affiches éducatives","description":"Des repères visuels à regarder chaque jour. Utilisez les affiches pour retrouver une couleur, reconnaître une lettre ou compter les objets qui vous entourent.","images":["/products/supports-apprentissage.png"],"url":"/produits/pack-affiches-dapprentissage"},
+  twitter: {"title":"Pack affiches d’apprentissage | Affiches éducatives","description":"Des repères visuels à regarder chaque jour. Utilisez les affiches pour retrouver une couleur, reconnaître une lettre ou compter les objets qui vous entourent.","images":["/products/supports-apprentissage.png"],"card":"summary_large_image"},
   alternates: { canonical: "/produits/pack-affiches-dapprentissage" },
 };
 
 export default function Page(){
-  return <Discovery
+  return <Discovery path="/produits/pack-affiches-dapprentissage"
     handle="pack-affiches-dapprentissage"
     images={[
   {

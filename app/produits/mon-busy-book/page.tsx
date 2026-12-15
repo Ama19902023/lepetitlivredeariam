@@ -1,3 +1,4 @@
+import ProductData from "@/app/components/ProductData";
 import Sample from "./Sample";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
   title: "Mon Busy Book dès 18 mois",
   description:
     "Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Découvrez les pages du cahier et essayez le jeu des véhicules avec votre enfant.",
+  openGraph: {"title":"Mon Busy Book dès 18 mois","description":"Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Découvrez les pages du cahier et essayez le jeu des véhicules avec votre enfant.","images":["/products/busy-book-18-mois.png"],"url":"/produits/mon-busy-book"},
+  twitter: {"title":"Mon Busy Book dès 18 mois","description":"Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Découvrez les pages du cahier et essayez le jeu des véhicules avec votre enfant.","images":["/products/busy-book-18-mois.png"],"card":"summary_large_image"},
   alternates: {
     canonical: "/produits/mon-busy-book",
   },
@@ -34,7 +37,7 @@ export default async function BusyBookPage() {
 
   return (
     <main className="ariamDetail">
-      {/* RETOUR */}
+      <ProductData item={shopifyProduct} path="/produits/mon-busy-book" name="Mon Busy Book" description={"Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Découvrez les pages du cahier et essayez le jeu des véhicules avec votre enfant."} image="/products/busy-book-18-mois.png"/>
       <section
         style={{
           padding: "30px 0",

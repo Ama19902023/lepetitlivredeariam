@@ -1,3 +1,26 @@
+export const metadata = {
+  "title": "Livraison et frais de port",
+  "description": "Consultez les frais de livraison en France et les conditions de livraison offerte pour vos cahiers éducatifs.",
+  "alternates": {
+    "canonical": "/livraison"
+  },
+  "openGraph": {
+    "title": "Livraison et frais de port",
+    "description": "Consultez les frais de livraison en France et les conditions de livraison offerte pour vos cahiers éducatifs.",
+    "url": "/livraison",
+    "images": [
+      "/logo-ariam.jpeg"
+    ]
+  },
+  "twitter": {
+    "title": "Livraison et frais de port",
+    "description": "Consultez les frais de livraison en France et les conditions de livraison offerte pour vos cahiers éducatifs.",
+    "images": [
+      "/logo-ariam.jpeg"
+    ]
+  }
+};
+
 import Link from "next/link";
 
 export default function LivraisonPage() {

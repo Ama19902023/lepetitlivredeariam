@@ -1,3 +1,5 @@
+export const metadata = { alternates: { canonical: "/" } };
+
 import HomeCatalog from "./HomeCatalog";
 import { formatPrice, getShopifyProducts } from "@/lib/shopify";
 

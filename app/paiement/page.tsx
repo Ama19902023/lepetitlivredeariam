@@ -1,3 +1,26 @@
+export const metadata = {
+  "title": "Paiement des commandes",
+  "description": "Retrouvez les informations sur le règlement de votre commande chez Les cahiers d’Ariam.",
+  "alternates": {
+    "canonical": "/paiement"
+  },
+  "openGraph": {
+    "title": "Paiement des commandes",
+    "description": "Retrouvez les informations sur le règlement de votre commande chez Les cahiers d’Ariam.",
+    "url": "/paiement",
+    "images": [
+      "/logo-ariam.jpeg"
+    ]
+  },
+  "twitter": {
+    "title": "Paiement des commandes",
+    "description": "Retrouvez les informations sur le règlement de votre commande chez Les cahiers d’Ariam.",
+    "images": [
+      "/logo-ariam.jpeg"
+    ]
+  }
+};
+
 import Link from "next/link";
 
 export default function PaiementPage() {

@@ -3,11 +3,13 @@ import Discovery from "@/app/components/Discovery";
 export const metadata = {
   title: "Mon cahier d’activités Moyenne Section | 4 – 5 ans",
   description: "Des lettres à repérer, des quantités à comparer et des tracés à suivre. Le cahier aborde aussi la logique, les émotions, les saisons et la découverte du monde.",
+  openGraph: {"title":"Mon cahier d’activités Moyenne Section | 4 – 5 ans","description":"Des lettres à repérer, des quantités à comparer et des tracés à suivre. Le cahier aborde aussi la logique, les émotions, les saisons et la découverte du monde.","images":["/products/moyenne-section-4-5-ans.jpeg"],"url":"/produits/mon-cahier-d-activites-moyenne-section"},
+  twitter: {"title":"Mon cahier d’activités Moyenne Section | 4 – 5 ans","description":"Des lettres à repérer, des quantités à comparer et des tracés à suivre. Le cahier aborde aussi la logique, les émotions, les saisons et la découverte du monde.","images":["/products/moyenne-section-4-5-ans.jpeg"],"card":"summary_large_image"},
   alternates: { canonical: "/produits/mon-cahier-d-activites-moyenne-section" },
 };
 
 export default function Page(){
-  return <Discovery
+  return <Discovery path="/produits/mon-cahier-d-activites-moyenne-section"
     handle="mon-cahier-dactivites-moyenne-section"
     images={[
   {

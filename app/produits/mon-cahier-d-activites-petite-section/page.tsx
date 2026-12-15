@@ -3,11 +3,13 @@ import Discovery from "@/app/components/Discovery";
 export const metadata = {
   title: "Mon cahier d’activités Petite Section | 3 – 4 ans",
   description: "Des activités de graphisme, d’observation et d’association pour explorer les premiers apprentissages de maternelle. Votre enfant découvre aussi les lettres à son rythme.",
+  openGraph: {"title":"Mon cahier d’activités Petite Section | 3 – 4 ans","description":"Des activités de graphisme, d’observation et d’association pour explorer les premiers apprentissages de maternelle. Votre enfant découvre aussi les lettres à son rythme.","images":["/products/petite-section-3-4-ans.png"],"url":"/produits/mon-cahier-d-activites-petite-section"},
+  twitter: {"title":"Mon cahier d’activités Petite Section | 3 – 4 ans","description":"Des activités de graphisme, d’observation et d’association pour explorer les premiers apprentissages de maternelle. Votre enfant découvre aussi les lettres à son rythme.","images":["/products/petite-section-3-4-ans.png"],"card":"summary_large_image"},
   alternates: { canonical: "/produits/mon-cahier-d-activites-petite-section" },
 };
 
 export default function Page(){
-  return <Discovery
+  return <Discovery path="/produits/mon-cahier-d-activites-petite-section"
     handle="mon-cahier-d-activites-petite-section"
     images={[
   {

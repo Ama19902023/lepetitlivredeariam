@@ -1,3 +1,4 @@
+import ProductData from "./ProductData";
 import Link from "next/link";
 import {getShopifyProductByHandle,formatPrice} from "@/lib/shopify";
 import ProductGallery from "./ProductGallery";
@@ -5,8 +6,8 @@ import {AddToCartButton} from "./AddToCartButton";
 import Activity from "./Activity";
 import s from "./Discovery.module.css";
 
-type Props={handle:string; images:{src:string;alt:string}[]; text:string[]; rounds:string[][]};
-export default async function Discovery({handle,images,text,rounds}:Props){
+type Props={path:string;handle:string; images:{src:string;alt:string}[]; text:string[]; rounds:string[][]};
+export default async function Discovery({path,handle,images,text,rounds}:Props){
   const [name,age,theme,intro,tip,example,question,answer,game]=text;
   const item=await getShopifyProductByHandle(handle).catch(()=>null);
   const amount=Number(item?.price);
@@ -15,6 +16,7 @@ export default async function Discovery({handle,images,text,rounds}:Props){
   const stock=item?.inventoryQuantity;
   const available=valid && item?.variantId && stock!=null && stock>0;
   return <main className={s.page}>
+    <ProductData item={item} path={path} name={name} description={intro} image={images[0].src}/>
     <nav aria-label="Boutique"><Link href="/">← Tous les cahiers</Link><Link href="/panier">Mon panier →</Link></nav>
     <section className={s.grid}>
       <div className={s.gallery}>{images.length>1?<ProductGallery images={images}/>:<a href={images[0].src} target="_blank" rel="noopener"><img src={images[0].src} alt={images[0].alt}/>Agrandir la photo dans un nouvel onglet</a>}</div>

@@ -199,7 +199,7 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
 
               <div className="collectionTitle">
                 <h1>Nos cahiers</h1>
-                {design !== "b" && <Link href="/livraison">Livraison offerte dès 49 € en France</Link>}
+                {design !== "b" && <Link href="/livraison">Livraison en France · 4,90 € ou offerte dès 49 €</Link>}
               </div>
 
               <div id="ages" role="group" aria-label="Filtrer par âge" className="ageChoices">
@@ -211,6 +211,14 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
                 )}
               </div>
 
+              <details style={{ margin: "12px 0", color: "#385444", lineHeight: 1.65 }}>
+                <summary style={{ cursor: "pointer", fontWeight: 600 }}>Quel cahier choisir pour mon enfant ?</summary>
+                <ul style={{ paddingLeft: 22 }}>
+                  <li>Dès 12 mois, <Link href="/produits/mon-premier-imagier"><u>mon premier imagier</u></Link> pour montrer et nommer les objets.</li>
+                  <li>Dès 18 mois, <Link href="/produits/mon-busy-book"><u>mon Busy Book</u></Link> pour manipuler les pièces et associer les images.</li>
+                  <li>Pour la maternelle, choisissez le cahier de sa classe, <Link href="/produits/mon-cahier-d-activites-petite-section"><u>Petite Section</u></Link> ou <Link href="/produits/mon-cahier-d-activites-moyenne-section"><u>Moyenne Section</u></Link>.</li>
+                </ul>
+              </details>
               {(query || age) && <p role="status">{matches.length === 0 ? "Aucun résultat. Essaie un âge ou un autre mot." : matches.length + " résultat(s)"}</p>}
             </div>
 

@@ -37,9 +37,7 @@ export const metadata: Metadata = {
   creator: "Les cahiers d’Ariam",
   publisher: "Les cahiers d’Ariam",
 
-  alternates: {
-    canonical: "https://www.lescahiersdeariam.fr",
-  },
+
 
   openGraph: {
     type: "website",

@@ -3,11 +3,13 @@ import Discovery from "@/app/components/Discovery";
 export const metadata = {
   title: "Mon premier imagier – Animaux & véhicules | Dès 12 mois",
   description: "Un miaulement, un moteur, un battement d’ailes… Partez des bruits que votre enfant aime imiter pour donner un nom aux animaux et aux véhicules.",
+  openGraph: {"title":"Mon premier imagier – Animaux & véhicules | Dès 12 mois","description":"Un miaulement, un moteur, un battement d’ailes… Partez des bruits que votre enfant aime imiter pour donner un nom aux animaux et aux véhicules.","images":["/products/imagiers-animaux-vehicules.png"],"url":"/produits/mon-premier-imagier-animaux-vehicules"},
+  twitter: {"title":"Mon premier imagier – Animaux & véhicules | Dès 12 mois","description":"Un miaulement, un moteur, un battement d’ailes… Partez des bruits que votre enfant aime imiter pour donner un nom aux animaux et aux véhicules.","images":["/products/imagiers-animaux-vehicules.png"],"card":"summary_large_image"},
   alternates: { canonical: "/produits/mon-premier-imagier-animaux-vehicules" },
 };
 
 export default function Page(){
-  return <Discovery
+  return <Discovery path="/produits/mon-premier-imagier-animaux-vehicules"
     handle="mon-premier-imagier-animaux-vehicules"
     images={[
   {

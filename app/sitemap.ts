@@ -12,6 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // PRODUITS
     {
+      url: `${baseUrl}/produits/mon-cahier-d-activites-moyenne-section`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/produits/mon-busy-book`,
       changeFrequency: "weekly",
       priority: 0.9,

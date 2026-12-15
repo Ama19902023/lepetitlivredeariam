@@ -3,11 +3,13 @@ import Discovery from "@/app/components/Discovery";
 export const metadata = {
   title: "Mon premier imagier – Fruits & légumes | Dès 12 mois",
   description: "Du panier de courses à l’assiette, retrouvez en images les fruits et légumes du quotidien. Comparez ensemble leurs couleurs et leurs formes.",
+  openGraph: {"title":"Mon premier imagier – Fruits & légumes | Dès 12 mois","description":"Du panier de courses à l’assiette, retrouvez en images les fruits et légumes du quotidien. Comparez ensemble leurs couleurs et leurs formes.","images":["/products/imagiers-fruits-legumes.png"],"url":"/produits/mon-premier-imagier-fruits-legumes"},
+  twitter: {"title":"Mon premier imagier – Fruits & légumes | Dès 12 mois","description":"Du panier de courses à l’assiette, retrouvez en images les fruits et légumes du quotidien. Comparez ensemble leurs couleurs et leurs formes.","images":["/products/imagiers-fruits-legumes.png"],"card":"summary_large_image"},
   alternates: { canonical: "/produits/mon-premier-imagier-fruits-legumes" },
 };
 
 export default function Page(){
-  return <Discovery
+  return <Discovery path="/produits/mon-premier-imagier-fruits-legumes"
     handle="mon-premier-imagier-fruits-legumes"
     images={[
   {

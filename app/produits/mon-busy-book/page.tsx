@@ -10,7 +10,7 @@ import {
 export const metadata: Metadata = {
   title: "Mon Busy Book dès 18 mois",
   description:
-    "Découvrez Mon Busy Book des Cahiers de Ariam, un cahier éducatif et ludique dès 18 mois pour apprendre en manipulant, développer la motricité fine et favoriser l'autonomie.",
+    "Découvrez Mon Busy Book des Cahiers d’Ariam, un cahier éducatif et ludique dès 18 mois pour apprendre en manipulant, développer la motricité fine et favoriser l'autonomie.",
   alternates: {
     canonical: "/produits/mon-busy-book",
   },
@@ -134,9 +134,9 @@ export default async function BusyBookPage() {
                 lineHeight: 1.8,
               }}
             >
-              Un cahier éducatif et ludique pensé pour accompagner
-              les premières découvertes de l’enfant à partir de
-              18 mois.
+              Où va le bateau ? Sur l’eau ! Dès 18 mois, votre enfant
+              observe les images et place les pièces avec vous. Explorez
+              ensemble 28 activités autour des formes, des couleurs et des animaux.
             </p>
 
             <div
@@ -148,10 +148,7 @@ export default async function BusyBookPage() {
                 fontSize: "15px",
               }}
             >
-              <div>✓ Développe la motricité fine</div>
-              <div>✓ Favorise l’autonomie</div>
-              <div>✓ Encourage l’observation et l’association</div>
-              <div>✓ Activités adaptées aux tout-petits</div>
+              <Link href="/livraison">Livraison en France · 4,90 € ou offerte dès 49 €</Link>
             </div>
 
             {/* PRIX + STOCK */}
@@ -208,7 +205,7 @@ export default async function BusyBookPage() {
               }}
             >
               <span>✓ Paiement sécurisé</span>
-              <span>✓ Livraison offerte dès 49 €</span>
+              <Link href="/contact">Une question sur ce cahier ?</Link>
             </div>
           </div>
         </div>

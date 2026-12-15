@@ -25,9 +25,11 @@ export default function CartPage() {
   const [pending, setPending] = useState(false);
   const [paymentError, setPaymentError] = useState("");
   const freeShippingThreshold = 49;
+  const estimatedShipping = Math.round(subtotal * 100) >= freeShippingThreshold * 100 ? 0 : 4.90;
+  const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
   const remainingForFreeShipping = Math.max(
     0,
-    freeShippingThreshold - subtotal
+    freeShippingThreshold - Math.round(subtotal * 100) / 100
   );
 
   if (items.length === 0) {
@@ -460,8 +462,14 @@ export default function CartPage() {
                 lineHeight: 1.6,
               }}
             >
-              Les frais de livraison sont calculés lors du
-              paiement. Livraison offerte dès 49 € en France.
+              <span style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+                <Link href="/livraison">Livraison standard en France</Link>
+                <span>{estimatedShipping ? euro.format(estimatedShipping) : "Offerte"}</span>
+              </span>
+              <strong aria-live="polite" style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 17, color: "#315642", margin: "10px 0" }}>
+                <span>Total estimé</span> <span>{euro.format(subtotal + estimatedShipping)}</span>
+              </strong>
+              Montant final confirmé au paiement selon votre adresse et le mode de livraison.
             </p>
 
             <button

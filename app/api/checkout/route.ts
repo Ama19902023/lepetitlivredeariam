@@ -67,6 +67,9 @@ function toGraphqlVariantId(
 }
 
 export async function POST(request: Request) {
+  if (process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json({ ok: false, error: "Paiement désactivé en prévisualisation" }, { status: 403 });
+  }
   try {
     if (!shop) {
       throw new Error(

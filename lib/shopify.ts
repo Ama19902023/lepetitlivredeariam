@@ -60,11 +60,54 @@ async function getAdminAccessToken() {
 export async function getShopifyProducts(): Promise<
   ShopifyProduct[]
 > {
-  // Vercel previews may intentionally have no Shopify credentials.
-  // Never simulate inventory or accept orders for missing products.
+  // Snapshot for isolated preview carts only. Synthetic IDs cannot identify Shopify variants.
   if (process.env.VERCEL_ENV === "preview" && !shop && !clientId && !clientSecret) {
-    console.warn("Prévisualisation sans Shopify : catalogue commercial désactivé.");
-    return [];
+    const snapshot: [string, string, number][] = [
+  [
+    "mon-busy-book",
+    "24.90",
+    5
+  ],
+  [
+    "mon-premier-imagier",
+    "7.90",
+    5
+  ],
+  [
+    "mon-premier-imagier-interactif",
+    "14.90",
+    5
+  ],
+  [
+    "mon-cahier-d-activites-petite-section",
+    "29.90",
+    5
+  ],
+  [
+    "pack-affiches-dapprentissage",
+    "7.90",
+    4
+  ],
+  [
+    "mon-premier-imagier-animaux-vehicules",
+    "14.90",
+    5
+  ],
+  [
+    "mon-premier-imagier-fruits-legumes",
+    "14.90",
+    5
+  ],
+  [
+    "mon-cahier-dactivites-moyenne-section",
+    "29.90",
+    5
+  ]
+];
+    return snapshot.map(([handle, price, inventoryQuantity], index) => ({
+      id: index + 1, title: handle, handle, price, inventoryQuantity,
+      variantId: index + 1, status: "active", vendor: "", productType: "",
+    }));
   }
 
   if (!shop) {

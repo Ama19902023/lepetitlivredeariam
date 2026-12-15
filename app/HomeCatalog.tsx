@@ -193,7 +193,7 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
                   </button>
                 )}
               </div>
-              {preview && <p>Prévisualisation · Prix indicatifs, achats désactivés</p>}
+              {preview && <p>Prix et stocks indicatifs · Panier de test</p>}
               {(query || age) && <p role="status">{matches.length === 0 ? "Aucun résultat. Essaie un âge ou un autre mot." : matches.length + " résultat(s)"}</p>}
             </div>
 

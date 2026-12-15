@@ -20,6 +20,7 @@ export type CartItem = {
 };
 
 type CartContextType = {
+  preview: boolean;
   items: CartItem[];
   totalItems: number;
   subtotal: number;
@@ -40,7 +41,9 @@ const STORAGE_KEY = "ariam-cart";
 
 export default function CartProvider({
   children,
+  preview = false,
 }: {
+  preview?: boolean;
   children: ReactNode;
 }) {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -177,6 +180,7 @@ export default function CartProvider({
   return (
     <CartContext.Provider
       value={{
+        preview,
         items,
         totalItems,
         subtotal,

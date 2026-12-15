@@ -15,6 +15,7 @@ function productHref(handle: string) {
 export default function CartPage() {
   const {
     items,
+    preview,
     subtotal,
     removeItem,
     setQuantity,
@@ -86,7 +87,7 @@ export default function CartPage() {
   }
 
   async function handleCheckout() {
-    if (pending) return;
+    if (pending || preview) return;
     setPending(true);
     setPaymentError("");
     try {
@@ -466,7 +467,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={handleCheckout}
-              disabled={pending}
+              disabled={pending || preview}
               aria-busy={pending}
               style={{
                 width: "100%",
@@ -480,7 +481,7 @@ export default function CartPage() {
                 cursor: "pointer",
               }}
             >
-              {pending ? "Ouverture du paiement…" : "Passer au paiement"}
+              {preview ? "Paiement désactivé en test" : pending ? "Ouverture du paiement…" : "Passer au paiement"}
             </button>
             {paymentError && <p role="alert">{paymentError} <Link href="/contact">Contact</Link></p>}
 
@@ -494,7 +495,7 @@ export default function CartPage() {
             >
               ✓ Paiement sécurisé
               <br />
-              ✓ Stock vérifié
+              {preview ? "Stock indicatif" : "✓ Stock vérifié"}
               <br />
               ✓ Livraison offerte dès 49 €
             </div>

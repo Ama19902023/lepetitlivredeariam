@@ -1,41 +1,50 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Script from "next/script";
+import { usePathname } from "next/navigation";
+import { startMeasurement, revoke } from "./analytics";
 
 export default function AnalyticsConsent() {
-  const [choice, setChoice] = useState("loading");
+  const path = usePathname();
+  const [saved, setSaved] = useState<{stats:boolean; ads:boolean} | null>(null);
   const [editing, setEditing] = useState(false);
+  const [stats, setStats] = useState(false);
+  const [ads, setAds] = useState(false);
   useEffect(() => {
-    try { setChoice(localStorage.getItem("ariam-measurement") || ""); }
-    catch { setChoice("no"); }
+    try {
+      const old = localStorage.getItem("ariam-measurement");
+      const meta = localStorage.getItem("ariam-meta");
+      setStats(old === "yes");
+      setAds(meta === "yes");
+      setSaved({stats: old === "yes", ads: meta === "yes"});
+      setEditing(!old || (!meta && old === "yes"));
+    } catch { setSaved({stats:false, ads:false}); }
   }, []);
-  function choose(answer: "yes" | "no") {
-    try { localStorage.setItem("ariam-measurement", answer); }
-    catch { setChoice("no"); setEditing(false); return; }
-    if (choice === "yes" && answer === "no") {
-      Object.assign(window, { "ga-disable-G-PFB9DEQXLG": true });
-      window.location.reload();
-      return;
-    }
-    setChoice(answer);
+  useEffect(() => {
+    if (saved && path) startMeasurement(saved.stats, saved.ads, path);
+  }, [saved, path]);
+  function save(a:boolean, b:boolean) {
+    try {
+      localStorage.setItem("ariam-measurement", a ? "yes" : "no");
+      localStorage.setItem("ariam-meta", b ? "yes" : "no");
+    } catch { a = b = false; }
+    setStats(a);
+    setAds(b);
+    setSaved({stats:a, ads:b});
     setEditing(false);
+    if ((saved?.stats && !a) || (saved?.ads && !b)) {
+      try { revoke(!a, !b); } finally { window.location.reload(); }
+    } else startMeasurement(a, b, path || location.pathname);
   }
-  if (choice === "loading") return null;
-  return <>
-    {choice === "yes" && <>
-      <Script id="ariam-ga-init" strategy="afterInteractive">{`
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function(){ window.dataLayer.push(arguments); };
-        window.gtag('js', new Date());
-        window.gtag('config', 'G-PFB9DEQXLG', {allow_google_signals:false,allow_ad_personalization_signals:false});
-      `}</Script>
-      <Script src="https://www.googletagmanager.com/gtag/js?id=G-PFB9DEQXLG" strategy="afterInteractive" />
-    </>}
-    {(!choice || editing) ? <aside className="ariamConsent" aria-label="Mesure d’audience">
-      <p>Avec ton accord, Google Analytics utilise des cookies pour mesurer les visites, les ajouts au panier et les départs vers le paiement. Tu peux modifier ce choix en bas de page.</p>
-      <button onClick={() => choose("no")}>Refuser</button>
-      <button onClick={() => choose("yes")}>Accepter</button>
-    </aside> : <button className="ariamPreferences" onClick={() => setEditing(true)}>Gérer mes cookies</button>}
-  </>;
+  if (!saved) return null;
+  if (!editing) return <button className="ariamPreferences" onClick={() => setEditing(true)}>Gérer mes cookies</button>;
+  return <aside className="ariamConsent" aria-label="Choix des cookies" style={{maxHeight:"85vh",overflowY:"auto"}}>
+    <strong>Vos choix de cookies</strong>
+    <p>La boutique fonctionne sans ces cookies. Vous pouvez modifier vos choix à tout moment via « Gérer mes cookies ».</p>
+    <label style={{display:"block",marginBottom:8}}><input type="checkbox" checked={stats} onChange={e=>setStats(e.target.checked)} /> Google Analytics — mesurer les visites, ajouts au panier et départs vers le paiement.</label>
+    <label style={{display:"block"}}><input type="checkbox" checked={ads} onChange={e=>setAds(e.target.checked)} /> Meta Pixel — partager avec Meta les pages vues, ajouts au panier et départs vers le paiement pour mesurer et personnaliser les publicités Facebook et Instagram.</label>
+    <button onClick={()=>save(false,false)}>Tout refuser</button>
+    <button onClick={()=>save(true,true)}>Tout accepter</button>
+    <button onClick={()=>save(stats,ads)}>Enregistrer mes choix</button>
+  </aside>;
 }

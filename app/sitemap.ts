@@ -1,3 +1,4 @@
+import { guides } from "./conseils/guides";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -52,6 +53,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
 
+    { url: baseUrl + "/conseils" },
+    ...guides.map(({slug}) => ({url: baseUrl + "/conseils/" + slug})),
     // PAGES D'INFORMATION
     {
       url: `${baseUrl}/livraison`,

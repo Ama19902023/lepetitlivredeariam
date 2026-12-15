@@ -65,6 +65,7 @@ export function AddToCartButton({
 
         <button
           type="button"
+          aria-label="Diminuer la quantité"
           onClick={() => setQuantity((q) => Math.max(1, q - 1))}
           disabled={quantity <= 1 || disabled}
           style={{
@@ -88,6 +89,7 @@ export function AddToCartButton({
 
         <button
           type="button"
+          aria-label="Augmenter la quantité"
           onClick={() => setQuantity((q) => Math.min(remaining, q + 1))}
           disabled={count >= remaining || disabled}
           style={{
@@ -136,7 +138,7 @@ export function AddToCartButton({
           fontWeight: 600,
         }}
       >
-        Voir mon panier
+        {added ? "Voir mon panier et commander →" : "Voir mon panier"}
       </Link>
     </div>
   );

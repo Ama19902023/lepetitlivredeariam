@@ -89,7 +89,7 @@ export default function RootLayout({
     <html lang="fr">
       <body>
         {process.env.VERCEL_ENV === "preview" && (
-          <div className="shippingNote">Panier de test · Stocks indicatifs · Paiement désactivé</div>
+          <div className="previewNotice">Panier de test · Stocks indicatifs · Paiement désactivé</div>
         )}
         <CartProvider preview={process.env.VERCEL_ENV === "preview"}>{children}</CartProvider>
         {process.env.VERCEL_ENV !== "preview" && <AnalyticsConsent />}

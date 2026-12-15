@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import CartIcon from "./components/CartIcon";
 
@@ -106,14 +106,28 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
     const content = normalize([p.title, p.age, p.subtitle].join(" "));
     return terms.every(term => content.includes(term));
   });
+  const [design, setDesign] = useState("a");
+  useEffect(() => {
+    if (!preview) return;
+    const variant = new URLSearchParams(window.location.search).get("haut");
+    if (variant === "b" || variant === "c") setDesign(variant);
+  }, [preview]);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
     <>
-      <div className="shippingNote">Livraison offerte dès 49 € en France</div>
-      <header className="siteHeader">
+      <header className="siteHeader" data-design={design}
+        onKeyDown={e => { if (e.key === "Escape") { setMenuOpen(false); setSearchOpen(false); setQuery(""); } }}>
+        {design === "b" && <div className="shippingNote">Livraison offerte dès 49 € en France</div>}
         <div className="headerInner">
-          <div className="headerSpacer" />
+          <button type="button" className="menuTrigger" aria-expanded={menuOpen}
+            aria-controls="shopMenu" onClick={() => {setMenuOpen(!menuOpen); setSearchOpen(false); setQuery("");}}>
+            <svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true">
+              <path d="M1 2H21M1 9H21M1 16H15" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+            <span>Menu</span>
+          </button>
 
           <Link href="/" className="logoLink" aria-label="Les cahiers d'Ariam">
             <img
@@ -128,7 +142,7 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
               type="button"
               className="headerIconButton"
               aria-label="Rechercher"
-              onClick={() => { setSearchOpen(!searchOpen); setQuery(""); }}
+              onClick={() => { setMenuOpen(false); setSearchOpen(!searchOpen); setQuery(""); }}
             >
               <SearchIcon />
             </button>
@@ -145,11 +159,11 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
           </div>
         </div>
 
-        <nav className="ariamMenu" aria-label="Navigation principale">
+        <nav id="shopMenu" className="ariamMenu" data-open={menuOpen}
+          aria-label="Navigation principale" onClick={() => setMenuOpen(false)}>
           <a href="#collection" onClick={() => {setQuery(""); setAge("");}}>Nos cahiers</a>
           <a href="#ages">Par âge</a>
-          <Link href="/livraison">Livraison</Link>
-          <Link href="/faq">FAQ</Link>
+          <a href="#univers">Notre univers</a>
           <Link href="/contact">Contact</Link>
         </nav>
         {searchOpen && (
@@ -183,7 +197,10 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
             <div className="sectionHeading">
               <p className="eyebrow">NOTRE COLLECTION</p>
 
-              <h1>Nos cahiers</h1>
+              <div className="collectionTitle">
+                <h1>Nos cahiers</h1>
+                {design !== "b" && <Link href="/livraison">Livraison offerte dès 49 € en France</Link>}
+              </div>
 
               <div id="ages" role="group" aria-label="Filtrer par âge" className="ageChoices">
                 {["", "Dès 12 mois", "À partir de 18 mois", "3 - 4 ans", "4 - 5 ans"].map(value =>
@@ -193,7 +210,7 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
                   </button>
                 )}
               </div>
-              {preview && <p>Prix et stocks indicatifs · Panier de test</p>}
+
               {(query || age) && <p role="status">{matches.length === 0 ? "Aucun résultat. Essaie un âge ou un autre mot." : matches.length + " résultat(s)"}</p>}
             </div>
 
@@ -205,33 +222,11 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
           </div>
         </section>
 
-        <section className="fournituresHomeSection">
-          <div className="container">
-            <div className="fournituresHomeCard">
-              <div className="fournituresHomeContent">
-                <p className="eyebrow">NOUVEL UNIVERS</p>
-
-                <h2>Fournitures & accessoires</h2>
-
-                <p>
-                  Retrouvez prochainement une sélection de matériel pour
-                  accompagner les activités, les premiers apprentissages et la
-                  créativité des enfants.
-                </p>
-
-                <Link href="/fournitures" className="fournituresButton">
-                  Découvrir la rubrique
-                </Link>
-              </div>
-
-              <div className="fournituresCategories">
-                <span>✏️ Écriture & dessin</span>
-                <span>🎨 Activités créatives</span>
-                <span>🧰 Rangement</span>
-                <span>📚 Accessoires pour cahiers</span>
-              </div>
-            </div>
-          </div>
+        <section className="ariamStory" id="univers">
+          <p className="eyebrow">NOTRE UNIVERS</p>
+          <h2>Observer, choisir, recommencer</h2>
+          <p>Dans un imagier, on cherche ensemble un animal familier. Avec le Busy Book, on détache une pièce et on lui trouve sa place. En maternelle, on explore les lettres et les quantités. Chaque cahier propose une nouvelle façon de jouer ensemble.</p>
+          <Link href="/produits/mon-busy-book">Découvrir les 28 activités du Busy Book →</Link>
         </section>
       </main>
 

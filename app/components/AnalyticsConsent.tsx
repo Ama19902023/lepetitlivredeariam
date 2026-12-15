@@ -29,6 +29,7 @@ export default function AnalyticsConsent() {
         window.gtag = function(){ window.dataLayer.push(arguments); };
         window.gtag('js', new Date());
         window.gtag('config', 'G-PFB9DEQXLG', {allow_google_signals:false,allow_ad_personalization_signals:false});
+        window.dispatchEvent(new Event("ariam:measurement-ready"));
       `}</Script>
       <Script src="https://www.googletagmanager.com/gtag/js?id=G-PFB9DEQXLG" strategy="afterInteractive" />
     </>}

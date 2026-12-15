@@ -2,7 +2,7 @@
 
 import { trackCart } from "./analytics";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
 
 type AddToCartButtonProps = {
@@ -23,6 +23,20 @@ export function AddToCartButton({
   stock,
 }: AddToCartButtonProps) {
   const { addItem, items } = useCart();
+  const lastView = useRef<number | null>(null);
+  useEffect(() => {
+    if (!variantId) return;
+    function recordView() {
+      if (!variantId || lastView.current === variantId) return;
+      const sent = trackCart("view_item", [{
+        variantId, handle, title, price, image, quantity: 1, maxQuantity: stock,
+      }]);
+      if (sent) lastView.current = variantId;
+    }
+    window.addEventListener("ariam:measurement-ready", recordView);
+    recordView();
+    return () => window.removeEventListener("ariam:measurement-ready", recordView);
+  }, [variantId, handle, title, price, image, stock]);
   const existing = items.find(item => item.variantId === variantId);
   const remaining = Math.max(0, Math.min(stock, existing?.maxQuantity ?? stock) - (existing?.quantity ?? 0));
   const [quantity, setQuantity] = useState(1);

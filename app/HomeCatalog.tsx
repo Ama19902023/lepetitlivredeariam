@@ -1,0 +1,490 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import CartIcon from "./components/CartIcon";
+
+type Product = {
+  id: number;
+  title: string;
+  subtitle: string;
+  age: string;
+  image: string;
+  secondImage?: string;
+  badge?: string;
+  href: string;
+};
+
+const products: Product[] = [
+  {
+    id: 1,
+    title: "Mon Busy Book",
+    subtitle:
+      "28 activités pour associer les formes, les couleurs et les animaux.",
+    age: "À partir de 18 mois",
+    image: "/products/busy-book-nouveau.jpeg",
+    badge: "Dès 18 mois",
+    href: "/produits/mon-busy-book",
+  },
+  {
+    id: 2,
+    title: "Mon premier imagier",
+    subtitle:
+      "Un imagier conçu pour enrichir le vocabulaire et reconnaître les objets du quotidien.",
+    age: "Dès 12 mois",
+    image: "/products/premier-imagier-12-mois.png",
+    secondImage: "/products/premier-imagier-interieur.png",
+    badge: "Dès 12 mois",
+    href: "/produits/mon-premier-imagier",
+  },
+  {
+    id: 3,
+    title: "Mon cahier d'activités Petite Section",
+    subtitle:
+      "Des activités adaptées aux premiers apprentissages de maternelle.",
+    age: "3 - 4 ans",
+    image: "/products/petite-section-3-4-ans.png",
+    secondImage: "/products/petite-section-interieur.jpg",
+    badge: "3 - 4 ans",
+    href: "/produits/mon-cahier-d-activites-petite-section",
+  },
+  {
+    id: 7,
+    title: "Mon cahier d'activités Moyenne Section",
+    subtitle:
+      "Des activités ludiques et éducatives pour accompagner les apprentissages de Moyenne Section.",
+    age: "4 - 5 ans",
+    image: "/products/moyenne-section-4-5-ans.jpeg",
+    secondImage: "/products/moyenne-section-interieur.jpeg",
+    badge: "4 - 5 ans",
+    href: "/produits/mon-cahier-d-activites-moyenne-section",
+  },
+  {
+    id: 4,
+    title: "Mon premier imagier – Fruits & légumes",
+    subtitle:
+      "Découvrir les aliments et enrichir le vocabulaire du quotidien.",
+    age: "Dès 12 mois",
+    image: "/products/imagiers-fruits-legumes.png",
+    badge: "Dès 12 mois",
+    href: "/produits/mon-premier-imagier-fruits-legumes",
+  },
+  {
+    id: 5,
+    title: "Mon premier imagier – Animaux & véhicules",
+    subtitle:
+      "Reconnaître et nommer les animaux, transports et objets familiers.",
+    age: "Dès 12 mois",
+    image: "/products/imagiers-animaux-vehicules.png",
+    badge: "Dès 12 mois",
+    href: "/produits/mon-premier-imagier-animaux-vehicules",
+  },
+  {
+    id: 6,
+    title: "Pack affiches d’apprentissage",
+    subtitle:
+      "Des supports visuels pour apprendre les couleurs, les formes, les lettres et les chiffres.",
+    age: "Apprentissage",
+    image: "/products/supports-apprentissage.png",
+    badge: "Pack",
+    href: "/produits/pack-affiches-dapprentissage",
+  },
+];
+
+type Prices = Record<string, string>;
+
+function normalize(value: string) {
+  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "");
+}
+
+export default function HomeCatalog({ prices, preview }: { prices: Prices; preview: boolean }) {
+  const [query, setQuery] = useState("");
+  const [age, setAge] = useState("");
+  const terms = normalize(query.trim()).split(/\s+/);
+  const matches = products.filter(p => {
+    if (age && p.age !== age) return false;
+    const content = normalize([p.title, p.age, p.subtitle].join(" "));
+    return terms.every(term => content.includes(term));
+  });
+  const [design, setDesign] = useState("a");
+  useEffect(() => {
+    if (!preview) return;
+    const variant = new URLSearchParams(window.location.search).get("haut");
+    if (variant === "b" || variant === "c") setDesign(variant);
+  }, [preview]);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  return (
+    <>
+      <header className="siteHeader" data-design={design}
+        onKeyDown={e => { if (e.key === "Escape") { setMenuOpen(false); setSearchOpen(false); setQuery(""); } }}>
+        {design === "b" && <div className="shippingNote">Livraison offerte dès 49 € en France</div>}
+        <div className="headerInner">
+          <button type="button" className="menuTrigger" aria-expanded={menuOpen}
+            aria-controls="shopMenu" onClick={() => {setMenuOpen(!menuOpen); setSearchOpen(false); setQuery("");}}>
+            <svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true">
+              <path d="M1 2H21M1 9H21M1 16H15" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <Link href="/" className="logoLink" aria-label="Les cahiers d'Ariam">
+            <img
+              src="/logo-ariam.jpeg"
+              alt="Les cahiers d'Ariam"
+              className="siteLogo"
+            />
+          </Link>
+
+          <div className="headerActions">
+            <button
+              type="button"
+              className="headerIconButton"
+              aria-label="Rechercher"
+              onClick={() => { setMenuOpen(false); setSearchOpen(!searchOpen); setQuery(""); }}
+            >
+              <SearchIcon />
+            </button>
+
+            <Link
+              href="/account"
+              className="headerIconButton"
+              aria-label="Mon compte"
+            >
+              <AccountIcon />
+            </Link>
+
+            <CartIcon />
+          </div>
+        </div>
+
+        <nav id="shopMenu" className="ariamMenu" data-open={menuOpen}
+          aria-label="Navigation principale" onClick={() => setMenuOpen(false)}>
+          <a href="#collection" onClick={() => {setQuery(""); setAge("");}}>Nos cahiers</a>
+          <a href="#ages">Par âge</a>
+          <a href="#univers">Notre univers</a>
+          <Link href="/contact">Contact</Link>
+        </nav>
+        {searchOpen && (
+          <div className="searchPanel">
+            <div className="searchPanelInner">
+              <input
+                type="search"
+                placeholder="Rechercher un cahier, un imagier..."
+                className="searchInput"
+                aria-label="Rechercher dans la collection"
+                value={query}
+                onChange={event => setQuery(event.target.value)}
+                autoFocus
+              />
+
+              <button
+                type="button"
+                className="searchClose"
+                onClick={() => { setSearchOpen(false); setQuery(""); }}
+              >
+                Fermer
+              </button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main id="collection">
+        <section className="productsSection">
+          <div className="container">
+            <div className="sectionHeading">
+              <p className="eyebrow">NOTRE COLLECTION</p>
+
+              <div className="collectionTitle">
+                <h1>Nos cahiers</h1>
+                {design !== "b" && <Link href="/livraison">Livraison offerte dès 49 € en France</Link>}
+              </div>
+
+              <div id="ages" role="group" aria-label="Filtrer par âge" className="ageChoices">
+                {["", "Dès 12 mois", "À partir de 18 mois", "3 - 4 ans", "4 - 5 ans"].map(value =>
+                  <button type="button" key={value} aria-pressed={age === value}
+                    onClick={() => { setAge(value); if (!value) setQuery(""); }}>
+                    {value === "À partir de 18 mois" ? "Dès 18 mois" : value || "Tout voir"}
+                  </button>
+                )}
+              </div>
+
+              {(query || age) && <p role="status">{matches.length === 0 ? "Aucun résultat. Essaie un âge ou un autre mot." : matches.length + " résultat(s)"}</p>}
+            </div>
+
+            <div className="realProductGrid">
+              {matches.map((product) => (
+                <ProductCard key={product.id} product={product} price={prices[product.href]} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ariamStory" id="univers">
+          <p className="eyebrow">NOTRE UNIVERS</p>
+          <h2>Observer, choisir, recommencer</h2>
+          <p>Dans un imagier, on cherche ensemble un animal familier. Avec le Busy Book, on détache une pièce et on lui trouve sa place. En maternelle, on explore les lettres et les quantités. Chaque cahier propose une nouvelle façon de jouer ensemble.</p>
+          <Link href="/produits/mon-busy-book">Découvrir les 28 activités du Busy Book →</Link>
+        </section>
+      </main>
+
+      <footer className="siteFooter">
+        <div className="container footerGrid">
+          <div className="footerBrand">
+            <img
+              src="/logo-ariam.jpeg"
+              alt="Les cahiers d'Ariam"
+              className="footerLogo"
+            />
+
+            <p>
+              Des cahiers et supports éducatifs pensés pour accompagner les
+              enfants dans leurs découvertes et leurs apprentissages.
+            </p>
+          </div>
+
+          <FooterColumn
+            title="Les cahiers"
+            links={[
+              {
+                label: "Mon Busy Book",
+                href: "/produits/mon-busy-book",
+              },
+              {
+                label: "Mon premier imagier",
+                href: "/produits/mon-premier-imagier",
+              },
+              {
+                label: "Petite Section",
+                href: "/produits/mon-cahier-d-activites-petite-section",
+              },
+              {
+                label: "Moyenne Section",
+                href: "/produits/mon-cahier-d-activites-moyenne-section",
+              },
+              {
+                label: "Fruits & légumes",
+                href: "/produits/mon-premier-imagier-fruits-legumes",
+              },
+              {
+                label: "Animaux & véhicules",
+                href: "/produits/mon-premier-imagier-animaux-vehicules",
+              },
+              {
+                label: "Imagier interactif",
+                href: "/produits/mon-premier-imagier-interactif",
+              },
+              {
+                label: "Pack affiches",
+                href: "/produits/pack-affiches-dapprentissage",
+              },
+            ]}
+          />
+
+          <FooterColumn
+            title="Fournitures"
+            links={[
+              {
+                label: "Toutes les fournitures",
+                href: "/fournitures",
+              },
+              {
+                label: "Écriture & dessin",
+                href: "/fournitures",
+              },
+              {
+                label: "Activités créatives",
+                href: "/fournitures",
+              },
+              {
+                label: "Accessoires pour cahiers",
+                href: "/fournitures",
+              },
+            ]}
+          />
+
+          <FooterColumn
+            title="Informations"
+            links={[
+              {
+                label: "Livraison & délais",
+                href: "/livraison",
+              },
+              {
+                label: "Paiement sécurisé",
+                href: "/paiement",
+              },
+            ]}
+          />
+
+          <FooterColumn
+            title="Nous contacter"
+            links={[
+              {
+                label: "Contact",
+                href: "/contact",
+              },
+              {
+                label: "Instagram",
+                href: "https://www.instagram.com/les_cahiers_de_ariam/",
+                external: true,
+              },
+              {
+                label: "FAQ",
+                href: "/faq",
+              },
+            ]}
+          />
+        </div>
+
+        <div className="footerBottom">
+          <div className="container footerBottomInner">
+            <span>© 2026 Les cahiers d&apos;Ariam</span>
+
+            <span>Apprendre • manipuler • découvrir</span>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+function ProductCard({ product, price }: { product: Product; price?: string }) {
+  const [showSecondImage, setShowSecondImage] = useState(false);
+
+  const displayedImage =
+    showSecondImage && product.secondImage
+      ? product.secondImage
+      : product.image;
+
+  return (
+    <article className="productCard">
+      <Link
+        href={product.href}
+        className="productImageLink"
+        aria-label={product.title}
+      >
+        <div className="productImageWrapper">
+          <img
+            src={displayedImage}
+            alt={product.title}
+            className="productImage"
+          />
+
+          {product.badge && (
+            <span className="productBadge">{product.badge}</span>
+          )}
+        </div>
+      </Link>
+
+      {product.secondImage && (
+        <div className="productImageControls">
+          <button
+            type="button"
+            className={!showSecondImage ? "imageDot active" : "imageDot"}
+            aria-label="Voir la couverture"
+            onClick={() => setShowSecondImage(false)}
+          />
+
+          <button
+            type="button"
+            className={showSecondImage ? "imageDot active" : "imageDot"}
+            aria-label="Voir l'intérieur"
+            onClick={() => setShowSecondImage(true)}
+          />
+        </div>
+      )}
+
+      <div className="productInfo">
+        <p className="productAge">{product.age}</p>
+
+        <h2>
+          <Link href={product.href}>{product.title}</Link>
+        </h2>
+
+        {price && <p style={{ fontSize: "1.15rem", fontWeight: 700, color: "#403228", margin: "8px 0" }}>{price}</p>}
+        <p className="productSubtitle">{product.subtitle}</p>
+
+        <Link href={product.href} className="productDiscoverLink">
+          Découvrir →
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+function FooterColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: {
+    label: string;
+    href: string;
+    external?: boolean;
+  }[];
+}) {
+  return (
+    <div className="footerColumn">
+      <h2>{title}</h2>
+
+      <ul>
+        {links.map((link) => (
+          <li key={`${title}-${link.label}`}>
+            {link.external ? (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link href={link.href}>{link.label}</Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
+
+function AccountIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="8" r="4" />
+      <path d="M5 21c0-4 3-7 7-7s7 3 7 7" />
+    </svg>
+  );
+}

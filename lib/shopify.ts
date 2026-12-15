@@ -60,6 +60,56 @@ async function getAdminAccessToken() {
 export async function getShopifyProducts(): Promise<
   ShopifyProduct[]
 > {
+  // Snapshot for isolated preview carts only. Synthetic IDs cannot identify Shopify variants.
+  if (process.env.VERCEL_ENV === "preview" && !shop && !clientId && !clientSecret) {
+    const snapshot: [string, string, number][] = [
+  [
+    "mon-busy-book",
+    "24.90",
+    5
+  ],
+  [
+    "mon-premier-imagier",
+    "7.90",
+    5
+  ],
+  [
+    "mon-premier-imagier-interactif",
+    "14.90",
+    5
+  ],
+  [
+    "mon-cahier-d-activites-petite-section",
+    "29.90",
+    5
+  ],
+  [
+    "pack-affiches-dapprentissage",
+    "7.90",
+    4
+  ],
+  [
+    "mon-premier-imagier-animaux-vehicules",
+    "14.90",
+    5
+  ],
+  [
+    "mon-premier-imagier-fruits-legumes",
+    "14.90",
+    5
+  ],
+  [
+    "mon-cahier-dactivites-moyenne-section",
+    "29.90",
+    5
+  ]
+];
+    return snapshot.map(([handle, price, inventoryQuantity], index) => ({
+      id: index + 1, title: handle, handle, price, inventoryQuantity,
+      variantId: index + 1, status: "active", vendor: "", productType: "",
+    }));
+  }
+
   if (!shop) {
     throw new Error(
       "SHOPIFY_STORE_DOMAIN manquant"

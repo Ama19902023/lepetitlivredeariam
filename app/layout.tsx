@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import AnalyticsConsent from "./components/AnalyticsConsent";
 import "./globals.css";
 import CartProvider from "./components/CartProvider";
 
@@ -88,26 +88,11 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-PFB9DEQXLG"
-          strategy="afterInteractive"
-        />
-
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-
-            function gtag() {
-              dataLayer.push(arguments);
-            }
-
-            gtag('js', new Date());
-
-            gtag('config', 'G-PFB9DEQXLG');
-          `}
-        </Script>
-
-        <CartProvider>{children}</CartProvider>
+        {process.env.VERCEL_ENV === "preview" && (
+          <div className="previewNotice">Panier de test · Stocks indicatifs · Paiement désactivé</div>
+        )}
+        <CartProvider preview={process.env.VERCEL_ENV === "preview"}>{children}</CartProvider>
+        {process.env.VERCEL_ENV !== "preview" && <AnalyticsConsent />}
       </body>
     </html>
   );

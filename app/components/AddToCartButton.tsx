@@ -1,5 +1,7 @@
 "use client";
 
+import { trackCart } from "./analytics";
+import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "./CartProvider";
 
@@ -20,24 +22,30 @@ export function AddToCartButton({
   image,
   stock,
 }: AddToCartButtonProps) {
-  const { addItem } = useCart();
+  const { addItem, items } = useCart();
+  const existing = items.find(item => item.variantId === variantId);
+  const remaining = Math.max(0, Math.min(stock, existing?.maxQuantity ?? stock) - (existing?.quantity ?? 0));
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const disabled = !variantId || stock <= 0;
+  const disabled = !variantId || remaining <= 0;
+  const count = Math.min(quantity, remaining);
 
   function handleAddToCart() {
     if (!variantId || disabled) return;
 
-    addItem({
+    const line = {
       variantId,
       handle,
       title,
       price,
       image,
-      quantity,
+      quantity: count,
       maxQuantity: stock,
-    });
+    };
+    addItem(line);
+    trackCart("add_to_cart", [line]);
+    setQuantity(1);
 
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
@@ -75,13 +83,13 @@ export function AddToCartButton({
             fontWeight: 700,
           }}
         >
-          {quantity}
+          {count}
         </span>
 
         <button
           type="button"
-          onClick={() => setQuantity((q) => Math.min(stock, q + 1))}
-          disabled={quantity >= stock || disabled}
+          onClick={() => setQuantity((q) => Math.min(remaining, q + 1))}
+          disabled={count >= remaining || disabled}
           style={{
             width: "42px",
             height: "42px",
@@ -112,11 +120,24 @@ export function AddToCartButton({
         }}
       >
         {disabled
-          ? "Rupture de stock"
+          ? (stock > 0 && variantId ? "Stock disponible déjà au panier" : "Rupture de stock")
           : added
           ? "Ajouté au panier ✓"
           : "Ajouter au panier"}
       </button>
+      <Link
+        href="/panier"
+        style={{
+          display: "block",
+          padding: "14px",
+          textAlign: "center",
+          color: "#403228",
+          textDecoration: "underline",
+          fontWeight: 600,
+        }}
+      >
+        Voir mon panier
+      </Link>
     </div>
   );
 }

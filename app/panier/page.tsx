@@ -1,17 +1,29 @@
 "use client";
 
+import { useState } from "react";
+import { trackCart } from "../components/analytics";
 import Link from "next/link";
 import { useCart } from "@/app/components/CartProvider";
+
+function productHref(handle: string) {
+  // Shopify and the storefront use different slugs for this product.
+  return handle === "mon-cahier-dactivites-moyenne-section"
+    ? "/produits/mon-cahier-d-activites-moyenne-section"
+    : `/produits/${handle}`;
+}
 
 export default function CartPage() {
   const {
     items,
+    preview,
     subtotal,
     removeItem,
     setQuantity,
     clearCart,
   } = useCart();
 
+  const [pending, setPending] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
   const freeShippingThreshold = 49;
   const remainingForFreeShipping = Math.max(
     0,
@@ -75,6 +87,9 @@ export default function CartPage() {
   }
 
   async function handleCheckout() {
+    if (pending || preview) return;
+    setPending(true);
+    setPaymentError("");
     try {
       const response = await fetch("/api/checkout", {
         method: "POST",
@@ -91,20 +106,12 @@ export default function CartPage() {
 
       const data = await response.json();
 
-      if (!response.ok || !data.ok) {
-        alert(
-          data.error ||
-            data.userErrors?.[0]?.message ||
-            "Impossible de créer le paiement"
-        );
-
-        return;
-      }
-
-      window.location.href = data.checkoutUrl;
-    } catch (error) {
-      console.error(error);
-      alert("Une erreur est survenue.");
+      if (!response.ok || !data.ok || !data.checkoutUrl) throw new Error();
+      trackCart("begin_checkout", items);
+      window.location.assign(data.checkoutUrl);
+    } catch {
+      setPending(false);
+      setPaymentError("Impossible d’ouvrir le paiement. Ton panier est conservé. Réessaie ou contacte-nous.");
     }
   }
 
@@ -204,7 +211,7 @@ export default function CartPage() {
           </div>
         )}
 
-        <div
+        <div className="ariamCartGrid"
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 340px",
@@ -215,7 +222,7 @@ export default function CartPage() {
           <div>
             {items.map((item) => (
               <article
-                key={item.variantId}
+                key={item.variantId} className="ariamCartRow"
                 style={{
                   display: "grid",
                   gridTemplateColumns: "130px 1fr",
@@ -224,7 +231,7 @@ export default function CartPage() {
                   borderBottom: "1px solid #eee7df",
                 }}
               >
-                <Link href={`/produits/${item.handle}`}>
+                <Link href={productHref(item.handle)}>
                   <img
                     src={item.image}
                     alt={item.title}
@@ -246,7 +253,7 @@ export default function CartPage() {
                   >
                     <div>
                       <Link
-                        href={`/produits/${item.handle}`}
+                        href={productHref(item.handle)}
                         style={{
                           color: "#403228",
                           textDecoration: "none",
@@ -460,6 +467,8 @@ export default function CartPage() {
             <button
               type="button"
               onClick={handleCheckout}
+              disabled={pending || preview}
+              aria-busy={pending}
               style={{
                 width: "100%",
                 marginTop: "24px",
@@ -472,8 +481,9 @@ export default function CartPage() {
                 cursor: "pointer",
               }}
             >
-              Passer au paiement
+              {preview ? "Paiement désactivé en test" : pending ? "Ouverture du paiement…" : "Passer au paiement"}
             </button>
+            {paymentError && <p role="alert">{paymentError} <Link href="/contact">Contact</Link></p>}
 
             <div
               style={{
@@ -485,7 +495,7 @@ export default function CartPage() {
             >
               ✓ Paiement sécurisé
               <br />
-              ✓ Stock vérifié
+              {preview ? "Stock indicatif" : "✓ Stock vérifié"}
               <br />
               ✓ Livraison offerte dès 49 €
             </div>

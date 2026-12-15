@@ -3,6 +3,13 @@
 import Link from "next/link";
 import { useCart } from "@/app/components/CartProvider";
 
+function productHref(handle: string) {
+  // Shopify and the storefront use different slugs for this product.
+  return handle === "mon-cahier-dactivites-moyenne-section"
+    ? "/produits/mon-cahier-d-activites-moyenne-section"
+    : `/produits/${handle}`;
+}
+
 export default function CartPage() {
   const {
     items,
@@ -224,7 +231,7 @@ export default function CartPage() {
                   borderBottom: "1px solid #eee7df",
                 }}
               >
-                <Link href={`/produits/${item.handle}`}>
+                <Link href={productHref(item.handle)}>
                   <img
                     src={item.image}
                     alt={item.title}
@@ -246,7 +253,7 @@ export default function CartPage() {
                   >
                     <div>
                       <Link
-                        href={`/produits/${item.handle}`}
+                        href={productHref(item.handle)}
                         style={{
                           color: "#403228",
                           textDecoration: "none",

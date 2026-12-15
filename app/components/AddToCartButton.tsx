@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "./CartProvider";
 
@@ -117,6 +118,19 @@ export function AddToCartButton({
           ? "Ajouté au panier ✓"
           : "Ajouter au panier"}
       </button>
+      <Link
+        href="/panier"
+        style={{
+          display: "block",
+          padding: "14px",
+          textAlign: "center",
+          color: "#403228",
+          textDecoration: "underline",
+          fontWeight: 600,
+        }}
+      >
+        Voir mon panier
+      </Link>
     </div>
   );
 }

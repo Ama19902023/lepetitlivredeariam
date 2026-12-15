@@ -60,6 +60,13 @@ async function getAdminAccessToken() {
 export async function getShopifyProducts(): Promise<
   ShopifyProduct[]
 > {
+  // Vercel previews may intentionally have no Shopify credentials.
+  // Never simulate inventory or accept orders for missing products.
+  if (process.env.VERCEL_ENV === "preview" && !shop && !clientId && !clientSecret) {
+    console.warn("Prévisualisation sans Shopify : catalogue commercial désactivé.");
+    return [];
+  }
+
   if (!shop) {
     throw new Error(
       "SHOPIFY_STORE_DOMAIN manquant"

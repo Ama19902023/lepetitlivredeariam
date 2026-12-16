@@ -111,7 +111,7 @@ export default function LivraisonPage() {
             <h2 style={subTitleStyle}>Délais</h2>
 
             <p>
-              Le délai total comprend le temps de préparation de la
+              La préparation prend 2 à 5 jours ouvrés. Le délai total comprend le temps de préparation de la
               commande ainsi que le délai d’acheminement du transporteur.
             </p>
 

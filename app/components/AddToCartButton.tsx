@@ -1,5 +1,6 @@
 "use client";
 
+import { useCommerceView } from "./useCommerceView";
 import { trackCart } from "./analytics";
 import Link from "next/link";
 import { useState } from "react";
@@ -23,6 +24,9 @@ export function AddToCartButton({
   stock,
 }: AddToCartButtonProps) {
   const { addItem, items } = useCart();
+  useCommerceView("view_item", variantId && price > 0 ? [{
+    variantId, handle, title, price, image, quantity: 1, maxQuantity: stock
+  }] : []);
   const existing = items.find(item => item.variantId === variantId);
   const remaining = Math.max(0, Math.min(stock, existing?.maxQuantity ?? stock) - (existing?.quantity ?? 0));
   const [quantity, setQuantity] = useState(1);

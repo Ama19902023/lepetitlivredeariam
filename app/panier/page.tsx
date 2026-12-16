@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCommerceView } from "../components/useCommerceView";
 import { trackCart } from "../components/analytics";
 import Link from "next/link";
 import { useCart } from "@/app/components/CartProvider";
@@ -22,6 +23,7 @@ export default function CartPage() {
     clearCart,
   } = useCart();
 
+  useCommerceView("view_cart", items);
   const [pending, setPending] = useState(false);
   const [paymentError, setPaymentError] = useState("");
   const freeShippingThreshold = 49;
@@ -318,12 +320,10 @@ export default function CartPage() {
                     >
                       <button
                         type="button"
-                        onClick={() =>
-                          setQuantity(
-                            item.variantId,
-                            item.quantity - 1
-                          )
-                        }
+                        onClick={() => {
+                          setQuantity(item.variantId, item.quantity - 1);
+                          void trackCart("remove_from_cart", [{...item, quantity: 1}]);
+                        }}
                         disabled={item.quantity <= 1}
                         style={{
                           width: "38px",
@@ -351,12 +351,10 @@ export default function CartPage() {
 
                       <button
                         type="button"
-                        onClick={() =>
-                          setQuantity(
-                            item.variantId,
-                            item.quantity + 1
-                          )
-                        }
+                        onClick={() => {
+                          setQuantity(item.variantId, item.quantity + 1);
+                          void trackCart("add_to_cart", [{...item, quantity: 1}]);
+                        }}
                         disabled={
                           item.quantity >= item.maxQuantity
                         }
@@ -378,9 +376,10 @@ export default function CartPage() {
 
                     <button
                       type="button"
-                      onClick={() =>
-                        removeItem(item.variantId)
-                      }
+                      onClick={() => {
+                        removeItem(item.variantId);
+                        void trackCart("remove_from_cart", [item]);
+                      }}
                       style={{
                         border: "none",
                         background: "transparent",
@@ -398,7 +397,10 @@ export default function CartPage() {
 
             <button
               type="button"
-              onClick={clearCart}
+              onClick={() => {
+                clearCart();
+                void trackCart("remove_from_cart", items);
+              }}
               style={{
                 marginTop: "24px",
                 border: "none",

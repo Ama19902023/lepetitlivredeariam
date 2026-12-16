@@ -41,7 +41,7 @@ export default function AnalyticsConsent() {
   return <aside className="ariamConsent" aria-label="Choix des cookies" style={{maxHeight:"85vh",overflowY:"auto"}}>
     <strong>Vos choix de cookies</strong>
     <p>La boutique fonctionne sans ces cookies. Vous pouvez modifier vos choix à tout moment via « Gérer mes cookies ».</p>
-    <label style={{display:"block",marginBottom:8}}><input type="checkbox" checked={stats} onChange={e=>setStats(e.target.checked)} /> Google Analytics — mesurer les visites, ajouts au panier et départs vers le paiement.</label>
+    <label style={{display:"block",marginBottom:8}}><input type="checkbox" checked={stats} onChange={e=>setStats(e.target.checked)} /> Google Analytics — mesurer les visites, consultations de produits et du panier, ajouts, retraits et départs vers le paiement.</label>
     <label style={{display:"block"}}><input type="checkbox" checked={ads} onChange={e=>setAds(e.target.checked)} /> Meta Pixel — partager avec Meta les pages vues, ajouts au panier et départs vers le paiement pour mesurer et personnaliser les publicités Facebook et Instagram.</label>
     <button onClick={()=>save(false,false)}>Tout refuser</button>
     <button onClick={()=>save(true,true)}>Tout accepter</button>

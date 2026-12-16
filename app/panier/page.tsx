@@ -240,7 +240,6 @@ export default function CartPage() {
                   <img
                     src={item.image}
                     alt={item.title}
-                          {item.firstName && <span style={{display:"block",fontSize:15,overflowWrap:"anywhere"}}>Prénom · {item.firstName} (+10 € inclus par exemplaire)</span>}
                     style={{
                       width: "130px",
                       height: "130px",
@@ -274,6 +273,7 @@ export default function CartPage() {
                           }}
                         >
                           {item.title}
+                          {item.firstName && <span style={{display:"block",fontSize:15,overflowWrap:"anywhere"}}>Prénom · {item.firstName} (+10 € inclus par exemplaire)</span>}
                         </h2>
                       </Link>
 

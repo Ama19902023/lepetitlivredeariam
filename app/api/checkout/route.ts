@@ -1,3 +1,4 @@
+import { supplement, validName } from "@/lib/prenom";
 import { NextResponse } from "next/server";
 
 const shop = process.env.SHOPIFY_STORE_DOMAIN;
@@ -46,6 +47,7 @@ async function getAdminAccessToken() {
 }
 
 type CheckoutItem = {
+  firstName?: string;
   variantId: number | string;
   quantity: number;
 };
@@ -116,37 +118,22 @@ export async function POST(request: Request) {
       );
     }
 
-    const lineItems = items.map(
-      (item) => {
-        const quantity = Number(
-          item.quantity
-        );
-
-        if (
-          !item.variantId ||
-          !Number.isInteger(quantity) ||
-          quantity < 1
-        ) {
-          throw new Error(
-            "Produit ou quantité invalide"
-          );
-        }
-
-        return {
-          variantId:
-            toGraphqlVariantId(
-              item.variantId
-            ),
-          quantity,
-        };
+    const lineItems = [];
+    for (const item of items) {
+      const quantity = Number(item.quantity);
+      const variantId = toGraphqlVariantId(item.variantId);
+      const raw = item.firstName;
+      const name = typeof raw === "string" ? raw.normalize("NFC").trim() : "";
+      if (!Number.isSafeInteger(quantity) || quantity < 1 ||
+          (raw !== undefined && (!validName(name) || variantId.endsWith("/55395545743702")))) {
+        return NextResponse.json({ok:false,error:"Quantité ou prénom incorrect"},{status:400});
       }
-    );
-
-    console.log(
-      "CHECKOUT ITEMS:",
-      lineItems
-    );
-
+      lineItems.push({variantId, quantity, ...(name ? {customAttributes:[{key:"Prénom",value:name}]} : {})});
+      if (name) lineItems.push({
+        title:"Personnalisation prénom", quantity, requiresShipping:false,
+        originalUnitPriceWithCurrency:{amount:supplement.toFixed(2),currencyCode:"EUR"}
+      });
+    }
     const accessToken =
       await getAdminAccessToken();
 
@@ -219,10 +206,7 @@ export async function POST(request: Request) {
 
     const data = await response.json();
 
-    console.log(
-      "SHOPIFY CHECKOUT RESPONSE:",
-      JSON.stringify(data, null, 2)
-    );
+
 
     if (!response.ok) {
       return NextResponse.json(
@@ -339,10 +323,7 @@ export async function POST(request: Request) {
           ?.shopMoney ?? null,
     });
   } catch (error) {
-    console.error(
-      "CHECKOUT ERROR:",
-      error
-    );
+
 
     return NextResponse.json(
       {

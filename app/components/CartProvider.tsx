@@ -10,6 +10,7 @@ import {
 } from "react";
 
 export type CartItem = {
+  firstName?: string;
   variantId: number;
   handle: string;
   title: string;
@@ -26,10 +27,10 @@ type CartContextType = {
   subtotal: number;
 
   addItem: (item: CartItem) => void;
-  removeItem: (variantId: number) => void;
+  removeItem: (variantId: number, firstName?: string) => void;
   setQuantity: (
     variantId: number,
-    quantity: number
+    quantity: number, firstName?: string
   ) => void;
   clearCart: () => void;
 };
@@ -58,7 +59,8 @@ export default function CartProvider({
         const parsed = JSON.parse(savedCart);
 
         if (Array.isArray(parsed)) {
-          setItems(parsed);
+          const personal = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "[]");
+          setItems([...parsed, ...(Array.isArray(personal) ? personal : [])]);
         }
       }
     } catch (error) {
@@ -74,10 +76,10 @@ export default function CartProvider({
   useEffect(() => {
     if (!loaded) return;
 
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(items)
-    );
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items.filter(i => !i.firstName)));
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(items.filter(i => i.firstName)));
+    } catch { /* Continue with the in-memory cart. */ }
   }, [items, loaded]);
 
   function addItem(item: CartItem) {
@@ -85,13 +87,13 @@ export default function CartProvider({
       const existing =
         currentItems.find(
           (current) =>
-            current.variantId === item.variantId
+            current.variantId === item.variantId && current.firstName === item.firstName
         );
 
       if (existing) {
         return currentItems.map((current) => {
           if (
-            current.variantId !== item.variantId
+            current.variantId !== item.variantId || current.firstName !== item.firstName
           ) {
             return current;
           }
@@ -119,22 +121,22 @@ export default function CartProvider({
     });
   }
 
-  function removeItem(variantId: number) {
+  function removeItem(variantId: number, firstName?: string) {
     setItems((currentItems) =>
       currentItems.filter(
         (item) =>
-          item.variantId !== variantId
+          item.variantId !== variantId || item.firstName !== firstName
       )
     );
   }
 
   function setQuantity(
     variantId: number,
-    quantity: number
+    quantity: number, firstName?: string
   ) {
     setItems((currentItems) =>
       currentItems.map((item) => {
-        if (item.variantId !== variantId) {
+        if (item.variantId !== variantId || item.firstName !== firstName) {
           return item;
         }
 
@@ -144,7 +146,7 @@ export default function CartProvider({
             1,
             Math.min(
               quantity,
-              item.maxQuantity
+              item.maxQuantity - currentItems.reduce((sum, other) => sum + (other !== item && other.variantId === variantId ? other.quantity : 0), 0)
             )
           ),
         };

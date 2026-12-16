@@ -103,6 +103,7 @@ export default function CartPage() {
         body: JSON.stringify({
           items: items.map((item) => ({
             variantId: item.variantId,
+            firstName: item.firstName,
             quantity: item.quantity,
           })),
         }),
@@ -226,7 +227,7 @@ export default function CartPage() {
           <div>
             {items.map((item) => (
               <article
-                key={item.variantId} className="ariamCartRow"
+                key={String(item.variantId) + (item.firstName || "")} className="ariamCartRow"
                 style={{
                   display: "grid",
                   gridTemplateColumns: "130px 1fr",
@@ -272,6 +273,7 @@ export default function CartPage() {
                           }}
                         >
                           {item.title}
+                          {item.firstName && <span style={{display:"block",fontSize:15,overflowWrap:"anywhere"}}>Prénom · {item.firstName} (+10 € inclus par exemplaire)</span>}
                         </h2>
                       </Link>
 
@@ -321,7 +323,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => {
-                          setQuantity(item.variantId, item.quantity - 1);
+                          setQuantity(item.variantId, item.quantity - 1, item.firstName);
                           void trackCart("remove_from_cart", [{...item, quantity: 1}]);
                         }}
                         disabled={item.quantity <= 1}
@@ -352,11 +354,11 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => {
-                          setQuantity(item.variantId, item.quantity + 1);
+                          setQuantity(item.variantId, item.quantity + 1, item.firstName);
                           void trackCart("add_to_cart", [{...item, quantity: 1}]);
                         }}
                         disabled={
-                          item.quantity >= item.maxQuantity
+                          items.filter(i=>i.variantId===item.variantId).reduce((n,i)=>n+i.quantity,0) >= item.maxQuantity
                         }
                         style={{
                           width: "38px",
@@ -364,8 +366,7 @@ export default function CartPage() {
                           border: "none",
                           background: "#fff",
                           cursor:
-                            item.quantity >=
-                            item.maxQuantity
+                            items.filter(i=>i.variantId===item.variantId).reduce((n,i)=>n+i.quantity,0) >= item.maxQuantity
                               ? "not-allowed"
                               : "pointer",
                         }}
@@ -377,7 +378,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => {
-                        removeItem(item.variantId);
+                        removeItem(item.variantId, item.firstName);
                         void trackCart("remove_from_cart", [item]);
                       }}
                       style={{

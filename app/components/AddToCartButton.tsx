@@ -1,6 +1,7 @@
 "use client";
 
 import { useCommerceView } from "./useCommerceView";
+import { supplement, validName } from "@/lib/prenom";
 import { trackCart } from "./analytics";
 import Link from "next/link";
 import { useState } from "react";
@@ -27,8 +28,12 @@ export function AddToCartButton({
   useCommerceView("view_item", variantId && price > 0 ? [{
     variantId, handle, title, price, image, quantity: 1, maxQuantity: stock
   }] : []);
-  const existing = items.find(item => item.variantId === variantId);
-  const remaining = Math.max(0, Math.min(stock, existing?.maxQuantity ?? stock) - (existing?.quantity ?? 0));
+  const remaining = Math.max(0, stock - items.reduce((n,i)=>n+(i.variantId===variantId ? i.quantity : 0),0));
+  const [custom,setCustom] = useState(false);
+  const [name,setName] = useState("");
+  const firstName = custom ? name.normalize("NFC").trim() : undefined;
+  const invalid = custom && !validName(firstName || "");
+  const unit = price + (custom ? supplement : 0);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -36,13 +41,14 @@ export function AddToCartButton({
   const count = Math.min(quantity, remaining);
 
   function handleAddToCart() {
-    if (!variantId || disabled) return;
+    if (!variantId || disabled || invalid) return;
 
     const line = {
       variantId,
       handle,
       title,
-      price,
+      price: unit,
+      firstName,
       image,
       quantity: count,
       maxQuantity: stock,
@@ -51,12 +57,27 @@ export function AddToCartButton({
     trackCart("add_to_cart", [line]);
     setQuantity(1);
 
+    setCustom(false); setName("");
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
   }
 
   return (
     <div style={{ marginTop: "30px" }}>
+      {handle !== "pack-affiches-dapprentissage" && remaining > 0 && <section style={{background:"#f3f6ef",borderRadius:16,padding:16,marginBottom:16,color:"#304934"}}>
+        <label style={{display:"flex",alignItems:"center",gap:10,cursor:"pointer"}}>
+          <input type="checkbox" checked={custom} onChange={e=>{setCustom(e.target.checked);setAdded(false)}} style={{width:20,height:20,accentColor:"#365744"}}/>
+          <strong>Ajouter un prénom (+10 € par exemplaire)</strong>
+        </label>
+        {custom && <>
+          <label style={{display:"block",marginTop:12}}>Prénom à inscrire
+          <input value={name} onChange={e=>setName(e.target.value)} autoComplete="off" maxLength={30} placeholder="Ex. Lina" style={{display:"block",width:"100%",background:"white",fontSize:16,padding:12,border:"1px solid #718572",borderRadius:8}}/></label>
+          {invalid && name && <small role="alert">Utilisez des lettres, espaces, apostrophes ou traits d’union.</small>}
+          <p>Même prénom sur chaque exemplaire. Pour un autre prénom, ajoutez le cahier à nouveau.</p>
+          <p>Vérifiez l’orthographe. Les articles personnalisés sont exclus du droit de rétractation. Les garanties légales restent applicables.</p>
+          <strong aria-live="polite">Total hors livraison · {(unit*count).toLocaleString("fr-FR",{style:"currency",currency:"EUR"})}</strong>
+        </>}
+      </section>}
       <div
         style={{
           display: "flex",
@@ -109,12 +130,12 @@ export function AddToCartButton({
       <button
         type="button"
         onClick={handleAddToCart}
-        disabled={disabled}
+        disabled={disabled || invalid}
         style={{
           width: "100%",
           padding: "17px 24px",
           border: "none",
-          background: disabled
+          background: disabled || invalid
             ? "#cfc6c0"
             : added
             ? "#607b63"

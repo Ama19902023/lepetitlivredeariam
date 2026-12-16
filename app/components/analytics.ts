@@ -21,6 +21,7 @@ export function startMeasurement(stats: boolean, ads: boolean, path: string) {
     w.gtag("config", ga, {allow_google_signals:false, allow_ad_personalization_signals:false});
     load("https://www.googletagmanager.com/gtag/js?id=" + ga);
   }
+  if (stats) window.dispatchEvent(new Event("ariam:stats-ready"));
   if (!ads) return;
   if (!w.fbq) {
     const send: Pixel = Object.assign((...args: unknown[]) => {
@@ -52,12 +53,12 @@ export function revoke(stats: boolean, ads: boolean) {
   }
 }
 
-export async function trackCart(event: "add_to_cart" | "begin_checkout", items: CartItem[]) {
+export async function trackCart(event: "add_to_cart" | "begin_checkout" | "view_item" | "view_cart" | "remove_from_cart", items: CartItem[]) {
   try {
     const w = window as Client;
     const value = Number(items.reduce((sum, i) => sum + i.quantity * i.price, 0).toFixed(2));
     const checkout = event === "begin_checkout";
-    const ads = localStorage.getItem("ariam-meta") === "yes" && !!w.fbq;
+    const ads = (checkout || event === "add_to_cart") && localStorage.getItem("ariam-meta") === "yes" && !!w.fbq;
     if (ads) w.fbq?.("trackSingle", pixel, checkout ? "InitiateCheckout" : "AddToCart", {
       value, currency: "EUR", content_type: "product",
       content_ids: items.map(i => String(i.variantId)),
@@ -68,7 +69,7 @@ export async function trackCart(event: "add_to_cart" | "begin_checkout", items: 
     await new Promise<void>(resolve => {
       if (checkout) window.setTimeout(resolve, stats ? 500 : 150);
       if (stats) w.gtag?.("event", event, {
-        currency: "EUR", value,
+        send_to: ga, currency: "EUR", value,
         items: items.map(i => ({
           item_id: String(i.variantId), item_name: i.title, price: i.price, quantity: i.quantity
         })),

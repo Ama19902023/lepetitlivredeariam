@@ -1,7 +1,7 @@
 import type { CartItem } from "./CartProvider";
 
 const ga = "G-PFB9DEQXLG";
-const pixel = "1061224260345878";
+const pixel = "2618225628605002";
 type Send = (...args: unknown[]) => void;
 type Pixel = Send & { callMethod?: Send; queue: unknown[][]; loaded: boolean; version: string; push?: Send };
 type Client = Window & { dataLayer?: unknown[]; gtag?: Send; fbq?: Pixel; _fbq?: Pixel };

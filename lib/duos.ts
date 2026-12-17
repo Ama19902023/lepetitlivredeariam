@@ -10,3 +10,8 @@ export function savings(items: {variantId:string|number;quantity:number}[]) {
       ? n+Number(i.quantity) : n,0);
   return duos.reduce((sum,d)=>sum+d.discount*Math.min(...d.ids.map(count)),0)/100;
 }
+
+export function protectShipping(gross:number, discount:number) {
+  const cents = Math.round(gross*100);
+  return cents >= 4900 ? Math.min(discount,(cents-4900)/100) : discount;
+}

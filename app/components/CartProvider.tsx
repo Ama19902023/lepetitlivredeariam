@@ -91,7 +91,7 @@ export default function CartProvider({
     const controller = new AbortController();
     fetch("/api/cart-prices", {cache: "no-store", signal: controller.signal})
       .then(res => res.ok ? res.json() : {})
-      .then(prices => {
+      .then((prices: Record<string, number>) => {
         if (controller.signal.aborted) return;
         setItems(current => current.map(item => {
           const base = prices[item.variantId];

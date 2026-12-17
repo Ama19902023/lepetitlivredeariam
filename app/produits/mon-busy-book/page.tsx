@@ -1,3 +1,4 @@
+import RelatedProducts from "@/app/components/RelatedProducts";
 import ProductData from "@/app/components/ProductData";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -278,6 +279,7 @@ export default async function BusyBookPage() {
           </div>
         </div>
       </section>
+    <RelatedProducts path="/produits/mon-busy-book" />
     </main>
   );
 }

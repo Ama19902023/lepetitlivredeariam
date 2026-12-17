@@ -1,3 +1,4 @@
+import RelatedProducts from "@/app/components/RelatedProducts";
 import ProductData from "./ProductData";
 import Link from "next/link";
 import {getShopifyProductByHandle,formatPrice} from "@/lib/shopify";
@@ -62,6 +63,7 @@ export default async function Discovery({path,handle,images,text}:Props){
         <details><summary>Combien coûte la livraison ?</summary><p>En France, la livraison standard coûte 4,90 €. Elle est offerte dès 49 € d’achat. Le montant final est confirmé au paiement.</p></details>
       </div>
     </section>
+    <RelatedProducts path={path} />
     <div className={s.bottom}><a href="#choisir">{available?"Choisir ce produit · "+price:"Voir la disponibilité"}</a><Link href="/contact">Poser une question</Link></div>
   </main>;
 }

@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { duos } from "@/lib/duos";
+import { useCart } from "./components/CartProvider";
+import { trackCart } from "./components/analytics";
 import CartIcon from "./components/CartIcon";
 
 type Product = {
@@ -97,7 +100,10 @@ function normalize(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "");
 }
 
-export default function HomeCatalog({ prices, preview }: { prices: Prices; preview: boolean }) {
+export default function HomeCatalog({ prices, preview, catalog }: { catalog: Record<string,{variantId:number;price:number;maxQuantity:number}>; prices: Prices; preview: boolean }) {
+  const {items,addItem}=useCart();
+  const [added,setAdded]=useState("");
+  const euros=(v:number)=>v.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
   const [query, setQuery] = useState("");
   const [age, setAge] = useState("");
   const terms = normalize(query.trim()).split(/\s+/);
@@ -232,6 +238,32 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
           </div>
         </section>
 
+        {!age && !query && <section id="duos" className="container" style={{paddingBlock:32}}>
+          <h2 style={{fontFamily:"Georgia, serif",fontSize:30,color:"#365a46",marginBottom:16}}>Deux activités à partager</h2>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,320px),1fr))",gap:18}}>
+          {duos.map(d=>{
+            const pair=d.handles.flatMap((handle,i)=>{
+              const p=products.find(x=>x.href==="/produits/"+handle);
+              const v=catalog[handle];
+              if(!p||!v||(!preview&&v.variantId!==d.ids[i]))return [];
+              return [{...v,title:p.title,image:p.image,handle,quantity:1}];
+            });
+            if(pair.length!==2)return null;
+            const full=pair[0].price+pair[1].price;
+            const available=pair.every(p=>items.reduce((sum,x)=>sum+(x.variantId===p.variantId?x.quantity:0),0)<p.maxQuantity);
+            return <article key={d.title} style={{padding:24,borderRadius:20,background:"#f7f4eb",color:"#365a46"}}>
+              <p>{d.age}</p><h3 style={{fontSize:22,marginBlock:10}}>{d.title}</h3>
+              <div style={{display:"flex",gap:12}}>{pair.map(p=><Link key={p.handle} href={"/produits/"+p.handle} style={{flex:1,fontSize:14,textDecoration:"underline"}}>
+                <img src={p.image} alt="" style={{width:"100%",height:148,objectFit:"contain",display:"block",marginBottom:8}}/>{p.title}</Link>)}</div>
+              <p style={{marginBlock:16}}><strong style={{fontSize:24}}>{euros(full-d.discount/100)}</strong> · Vous économisez {euros(d.discount/100)}</p>
+              <button type="button" disabled={!available} style={{background:"#365a46",color:"white",borderRadius:28,padding:"13px 20px",opacity:available?1:0.55,cursor:available?"pointer":"default"}} onClick={()=>{
+                pair.forEach(addItem);setAdded(d.title);void trackCart("add_to_cart",pair);
+              }}>{available?"Ajouter le duo au panier":"Quantité disponible atteinte"}</button>
+              <div role="status">{added===d.title&&pair.every(p=>items.some(i=>i.variantId===p.variantId))&&<Link href="/panier"><u>Duo ajouté · Voir mon panier →</u></Link>}</div>
+            </article>
+          })}</div>
+          <p style={{marginTop:16}}>La remise s’applique automatiquement pour chaque paire complète, même si vous ajoutez les articles séparément. Livraison standard en France offerte dès 49 € après remise.</p>
+        </section>}
         <section className="ariamStory" id="univers">
           <p className="eyebrow">NOTRE UNIVERS</p>
           <h2>Observer, choisir, recommencer</h2>

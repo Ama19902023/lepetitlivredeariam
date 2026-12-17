@@ -104,6 +104,12 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
   const {items,addItem}=useCart();
   const [added,setAdded]=useState("");
   const euros=(v:number)=>v.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+  const availableDuos=duos.filter(d=>d.handles.every((handle,i)=>{
+    const v=catalog[handle];
+    return v && v.maxQuantity>0 && (preview||v.variantId===d.ids[i]) && products.some(p=>p.href==="/produits/"+handle);
+  }));
+  const showDuos=availableDuos.length>0;
+  const minimum=Math.min(...availableDuos.map(d=>d.handles.reduce((sum,h)=>sum+catalog[h].price,0)-d.discount/100));
   const [query, setQuery] = useState("");
   const [age, setAge] = useState("");
   const terms = normalize(query.trim()).split(/\s+/);
@@ -210,6 +216,9 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
               </div>
 
               <p style={{margin:"10px 0 16px",lineHeight:1.55,color:"#375942"}}>Dès 12 mois, feuilletez un imagier ensemble. Dès 18 mois, placez les pièces du Busy Book. Pour la maternelle, choisissez le cahier adapté à sa classe.</p>
+              {showDuos && !age && !query && <a href="#duos" style={{display:"inline-block",background:"#365a46",color:"white",padding:"12px 20px",borderRadius:28,marginBottom:16,fontWeight:600,lineHeight:1.5}}>
+                {availableDuos.length===1?"Voir le duo à":"Voir les duos dès"} {euros(minimum)} ↓
+              </a>}
               <div id="ages" role="group" aria-label="Filtrer par âge" className="ageChoices">
                 {["", "Dès 12 mois", "À partir de 18 mois", "3 - 4 ans", "4 - 5 ans"].map(value =>
                   <button type="button" key={value} aria-pressed={age === value}
@@ -238,10 +247,10 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
           </div>
         </section>
 
-        {!age && !query && <section id="duos" className="container" style={{paddingBlock:32}}>
-          <h2 style={{fontFamily:"Georgia, serif",fontSize:30,color:"#365a46",marginBottom:16}}>Deux activités à partager</h2>
+        {showDuos && !age && !query && <section id="duos" className="container" style={{paddingBlock:32,scrollMarginTop:100}}>
+          <h2 style={{fontFamily:"Georgia, serif",fontSize:30,color:"#365a46",marginBottom:16}}>Nos duos pour jouer sans écran</h2>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,320px),1fr))",gap:18}}>
-          {duos.map(d=>{
+          {availableDuos.map(d=>{
             const pair=d.handles.flatMap((handle,i)=>{
               const p=products.find(x=>x.href==="/produits/"+handle);
               const v=catalog[handle];

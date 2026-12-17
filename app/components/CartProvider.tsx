@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { supplement } from "@/lib/prenom";
 import {
   createContext,
   ReactNode,
@@ -81,6 +83,25 @@ export default function CartProvider({
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(items.filter(i => i.firstName)));
     } catch { /* Continue with the in-memory cart. */ }
   }, [items, loaded]);
+
+  const pathname = usePathname();
+  const hasItems = items.length > 0;
+  useEffect(() => {
+    if (!loaded || !hasItems || preview || pathname !== "/panier") return;
+    const controller = new AbortController();
+    fetch("/api/cart-prices", {cache: "no-store", signal: controller.signal})
+      .then(res => res.ok ? res.json() : {})
+      .then(prices => {
+        if (controller.signal.aborted) return;
+        setItems(current => current.map(item => {
+          const base = prices[item.variantId];
+          if (!Number.isFinite(base)) return item;
+          const price = Math.round((base + (item.firstName ? supplement : 0)) * 100) / 100;
+          return price === item.price ? item : {...item, price};
+        }));
+      }).catch(() => { /* Rechecked before redirecting to Shopify. */ });
+    return () => controller.abort();
+  }, [loaded, hasItems, preview, pathname]);
 
   function addItem(item: CartItem) {
     setItems((currentItems) => {

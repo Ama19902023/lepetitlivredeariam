@@ -1,3 +1,5 @@
+import { getShopifyProducts } from "@/lib/shopify";
+import { savings, protectShipping } from "@/lib/duos";
 import { supplement, validName } from "@/lib/prenom";
 import { NextResponse } from "next/server";
 
@@ -180,9 +182,22 @@ export async function POST(request: Request) {
       }
     `;
 
+    let discount = savings(items);
+    if (discount > 0) {
+      const products = await getShopifyProducts();
+      let gross = 0;
+      for (const item of items) {
+        const product = products.find(p=>p.status==="active" && p.variantId && toGraphqlVariantId(p.variantId)===toGraphqlVariantId(item.variantId));
+        const price = Number(product?.price);
+        if (!Number.isFinite(price) || price<=0) return NextResponse.json({ok:false,error:"Tarif indisponible"},{status:409});
+        gross += (price+(item.firstName?supplement:0))*Number(item.quantity);
+      }
+      discount = protectShipping(gross,discount);
+    }
     const variables = {
       input: {
         lineItems,
+        ...(discount>0 ? {appliedDiscount:{title:"Offres duo",value:discount,valueType:"FIXED_AMOUNT"}} : {}),
       },
     };
 

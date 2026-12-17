@@ -1,5 +1,6 @@
 "use client";
 
+import { duos, savings, protectShipping } from "@/lib/duos";
 import { useState } from "react";
 import { useCommerceView } from "../components/useCommerceView";
 import { trackCart } from "../components/analytics";
@@ -17,12 +18,18 @@ export default function CartPage() {
   const {
     items,
     preview,
-    subtotal,
+    subtotal: gross,
     removeItem,
     setQuantity,
     clearCart,
   } = useCart();
 
+  const offered = savings(preview ? items.map(item=>{
+    const d=duos.find(pair=>pair.handles.includes(item.handle));
+    return d ? {...item,variantId:d.ids[d.handles.indexOf(item.handle)]} : item;
+  }) : items);
+  const discount = protectShipping(gross,offered);
+  const subtotal = Math.round((gross-discount)*100)/100;
   useCommerceView("view_cart", items);
   const [pending, setPending] = useState(false);
   const [paymentError, setPaymentError] = useState("");
@@ -440,6 +447,8 @@ export default function CartPage() {
             >
               Récapitulatif
             </h2>
+            {offered>discount && <p style={{marginTop:12}}>Remise ajustée pour conserver la livraison standard offerte en France dès 49 €.</p>}
+            {discount>0 && <p role="status" style={{color:"#365a46",marginTop:16}}>Articles {euro.format(gross)} · Remise duo −{euro.format(discount)}</p>}
 
             <div
               style={{

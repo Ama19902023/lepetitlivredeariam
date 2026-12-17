@@ -262,7 +262,7 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
               <div role="status">{added===d.title&&pair.every(p=>items.some(i=>i.variantId===p.variantId))&&<Link href="/panier"><u>Duo ajouté · Voir mon panier →</u></Link>}</div>
             </article>
           })}</div>
-          <p style={{marginTop:16}}>La remise s’applique automatiquement pour chaque paire complète, même si vous ajoutez les articles séparément. Livraison standard en France offerte dès 49 € après remise.</p>
+          <p style={{marginTop:16}}>Remise automatique par paire complète, même pour les articles ajoutés séparément. Si elle fait passer votre panier sous 49 €, nous la limitons pour conserver la livraison standard offerte en France.</p>
         </section>}
         <section className="ariamStory" id="univers">
           <p className="eyebrow">NOTRE UNIVERS</p>

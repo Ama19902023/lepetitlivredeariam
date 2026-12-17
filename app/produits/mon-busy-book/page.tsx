@@ -1,5 +1,4 @@
 import ProductData from "@/app/components/ProductData";
-import Sample from "./Sample";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProductGallery from "@/app/components/ProductGallery";
@@ -12,9 +11,9 @@ import {
 export const metadata: Metadata = {
   title: "Mon Busy Book dès 18 mois",
   description:
-    "Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Découvrez les pages du cahier et essayez le jeu des véhicules avec votre enfant.",
-  openGraph: {"title":"Mon Busy Book dès 18 mois","description":"Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Découvrez les pages du cahier et essayez le jeu des véhicules avec votre enfant.","images":["/products/busy-book-18-mois.png"],"url":"/produits/mon-busy-book"},
-  twitter: {"title":"Mon Busy Book dès 18 mois","description":"Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Découvrez les pages du cahier et essayez le jeu des véhicules avec votre enfant.","images":["/products/busy-book-18-mois.png"],"card":"summary_large_image"},
+    "Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Un cahier papier pour associer les formes, nommer les animaux et placer les véhicules.",
+  openGraph: {"title":"Mon Busy Book dès 18 mois","description":"Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Un cahier papier pour associer les formes, nommer les animaux et placer les véhicules.","images":["/products/busy-book-18-mois.png"],"url":"/produits/mon-busy-book"},
+  twitter: {"title":"Mon Busy Book dès 18 mois","description":"Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Un cahier papier pour associer les formes, nommer les animaux et placer les véhicules.","images":["/products/busy-book-18-mois.png"],"card":"summary_large_image"},
   alternates: {
     canonical: "/produits/mon-busy-book",
   },
@@ -37,7 +36,7 @@ export default async function BusyBookPage() {
 
   return (
     <main className="ariamDetail">
-      <ProductData item={shopifyProduct} path="/produits/mon-busy-book" name="Mon Busy Book" description={"Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Découvrez les pages du cahier et essayez le jeu des véhicules avec votre enfant."} image="/products/busy-book-18-mois.png"/>
+      <ProductData item={shopifyProduct} path="/produits/mon-busy-book" name="Mon Busy Book" description={"Mon Busy Book dès 18 mois, 28 activités à manipuler en famille. Un cahier papier pour associer les formes, nommer les animaux et placer les véhicules."} image="/products/busy-book-18-mois.png"/>
       <section
         style={{
           padding: "30px 0",
@@ -96,7 +95,7 @@ export default async function BusyBookPage() {
                 },
                 {
                   src: "/products/busy-book-vehicules.png",
-                  alt: "Mon Busy Book - activité interactive sur les véhicules",
+                  alt: "Page du cahier papier avec les pièces des véhicules",
                 },
               ]}
             />
@@ -115,7 +114,7 @@ export default async function BusyBookPage() {
                 textTransform: "uppercase",
               }}
             >
-              Dès 18 mois · 28 activités
+              Cahier papier · Dès 18 mois · 28 activités
             </span>
 
             <h1
@@ -139,11 +138,10 @@ export default async function BusyBookPage() {
                 lineHeight: 1.8,
               }}
             >
-              Un bateau à poser sur l’eau, une couleur à retrouver, un animal à reconnaître…
-              Votre enfant choisit une pièce, cherche sa place et recommence à son rythme.
+              « Où va le bateau ? » Votre enfant prend la pièce, cherche l’eau sur la page et la pose sur les vagues. Au fil des 28 activités, il observe, nomme et associe les images à son rythme, sans écran.
             </p>
             <p style={{marginTop:12}}>
-              <a href="#essai" style={{color:"#365a46",fontWeight:700,textDecoration:"underline"}}>Essayer le jeu des véhicules ↓</a>
+              <a href="#essai" style={{color:"#365a46",fontWeight:700,textDecoration:"underline"}}>Voir une démonstration · 1 min ↓</a>
             </p>
 
             <div
@@ -155,7 +153,7 @@ export default async function BusyBookPage() {
                 fontSize: "15px",
               }}
             >
-              <Link href="/livraison">Livraison en France · 4,90 € ou offerte dès 49 €</Link>
+              <Link href="/livraison">Préparation en 2 à 5 jours ouvrés · Livraison standard en France à 4,90 €, offerte dès 49 €</Link>
             </div>
 
             {/* PRIX + STOCK */}
@@ -221,8 +219,30 @@ export default async function BusyBookPage() {
       
       <section id="essai" style={{background:"#faf6ee",padding:"60px 0",color:"#403228",lineHeight:1.55}}>
         <div className="ariamDetailGrid" style={{maxWidth:1080,width:"calc(100% - 40px)",margin:"auto",display:"grid",gridTemplateColumns:"1fr 1.15fr",alignItems:"center",gap:60}}>
-          <img src="/products/busy-book-vehicules.png" alt="La page des véhicules avec un avion, un bateau et une voiture" style={{width:"100%",maxHeight:490,objectFit:"contain",borderRadius:18}}/>
-          <Sample/>
+          <figure style={{margin:0,width:"100%",maxWidth:420,justifySelf:"center"}}>
+            <video controls playsInline preload="none" poster="/ariam.jpg" width={480} height={480}
+              aria-label="Activités sur papier, démonstration sans son" aria-describedby="demo-papier"
+              style={{display:"block",width:"100%",height:"auto",borderRadius:18,background:"#eee9dd"}}>
+              <source src="/ariam.mp4" type="video/mp4"/>
+              <a href="/ariam.mp4">Ouvrir la vidéo de démonstration</a>
+            </video>
+            <figcaption id="demo-papier" style={{marginTop:12,fontSize:14}}>Un aperçu de nos cahiers en famille. L’enfant associe des formes et des couleurs, puis trace des chiffres et des lettres.</figcaption>
+          </figure>
+          <div>
+            <h2 style={{font:"normal clamp(30px,4vw,44px)/1.16 Georgia,serif"}}>Un bateau, trois façons de jouer</h2>
+            <p style={{marginTop:16}}>Sur la page des véhicules du Busy Book, commencez avec deux pièces. Laissez à votre enfant le temps de choisir.</p>
+            <ol style={{padding:0,listStyle:"none",margin:"18px 0"}}>
+              {[
+                ["Observer", "« Tu vois la mer ? » Invitez votre enfant à montrer l’eau du doigt."],
+                ["Manipuler", "Proposez le bateau et la voiture. Laissez-le saisir le bateau et le poser sur les vagues."],
+                ["Nommer", "Inversez les rôles. Votre enfant choisit une pièce et vous nommez le véhicule ensemble."],
+              ].map(([label,copy],i)=><li key={label} style={{display:"flex",gap:14,padding:"14px 0",borderTop:"1px solid #ded7c9"}}>
+                <span aria-hidden="true" style={{color:"#365a46",fontFamily:"Georgia,serif",fontSize:22}}>0{i+1}</span>
+                <div><strong style={{color:"#365a46"}}>{label}</strong><p>{copy}</p></div>
+              </li>)}
+            </ol>
+            <a href="#choisir" style={{color:"#365a46",fontWeight:700,textDecoration:"underline"}}>Choisir mon cahier papier ↑</a>
+          </div>
         </div>
       </section>
       <section style={{padding:"64px 0",color:"#403228",lineHeight:1.6}}>
@@ -242,6 +262,8 @@ export default async function BusyBookPage() {
         <div style={{maxWidth:790,width:"calc(100% - 40px)",margin:"auto"}}>
           <h2 style={{font:"normal 34px Georgia,serif",marginBottom:20}}>Avant de choisir</h2>
           {[
+            ["Que vais-je recevoir ?", "Vous recevez chez vous un cahier papier de 28 activités avec ses pièces à manipuler. Tout se joue sur les pages du cahier."],
+            ["Puis-je ajouter un prénom ?", "Oui, pour 10 € de plus par exemplaire. Cochez « Ajouter un prénom » et vérifiez l’orthographe avant de commander. Pour deux prénoms différents, ajoutez chaque cahier séparément au panier."],
             ["À partir de quel âge ?", "Dès 18 mois, avec un adulte. Commencez par une seule page et accompagnez votre enfant pendant la manipulation des pièces."],
             ["Quelle différence avec un imagier ?", "Dans un imagier classique, on pointe et on nomme les images. Ici, votre enfant déplace aussi les pièces pour les associer aux illustrations."],
             ["Combien coûte la livraison en France ?", "La livraison standard coûte 4,90 €. Elle est offerte dès 49 € d’achat. Le total est confirmé au paiement."],

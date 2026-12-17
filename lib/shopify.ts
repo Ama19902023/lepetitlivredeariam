@@ -65,22 +65,22 @@ export async function getShopifyProducts(): Promise<
     const snapshot: [string, string, number][] = [
   [
     "mon-busy-book",
-    "24.90",
+    "29.90",
     5
   ],
   [
     "mon-premier-imagier",
-    "7.90",
+    "9.90",
     5
   ],
   [
     "mon-premier-imagier-interactif",
-    "14.90",
+    "16.90",
     5
   ],
   [
     "mon-cahier-d-activites-petite-section",
-    "29.90",
+    "32.90",
     5
   ],
   [
@@ -90,17 +90,17 @@ export async function getShopifyProducts(): Promise<
   ],
   [
     "mon-premier-imagier-animaux-vehicules",
-    "14.90",
+    "16.90",
     5
   ],
   [
     "mon-premier-imagier-fruits-legumes",
-    "14.90",
+    "16.90",
     5
   ],
   [
     "mon-cahier-dactivites-moyenne-section",
-    "29.90",
+    "32.90",
     5
   ]
 ];

@@ -112,6 +112,12 @@ export default function CartPage() {
       const data = await response.json();
 
       if (!response.ok || !data.ok || !data.checkoutUrl) throw new Error();
+      if (data.subtotal?.currencyCode !== "EUR" ||
+          Math.round(Number(data.subtotal?.amount) * 100) !== Math.round(subtotal * 100)) {
+        setPending(false);
+        setPaymentError("Le montant Shopify diffère du panier. Actualisez la page et vérifiez le total avant de continuer.");
+        return;
+      }
       await trackCart("begin_checkout", items);
       window.location.assign(data.checkoutUrl);
     } catch {

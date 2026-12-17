@@ -196,13 +196,14 @@ export default function HomeCatalog({ prices, preview }: { prices: Prices; previ
         <section className="productsSection">
           <div className="container">
             <div className="sectionHeading">
-              <p className="eyebrow">NOTRE COLLECTION</p>
+              <p className="eyebrow">ACTIVITÉS 100 % PAPIER</p>
 
               <div className="collectionTitle">
                 <h1>Nos cahiers</h1>
                 {design !== "b" && <Link href="/livraison">Livraison en France · 4,90 € ou offerte dès 49 €</Link>}
               </div>
 
+              <p style={{margin:"10px 0 16px",lineHeight:1.55,color:"#375942"}}>Dès 12 mois, feuilletez un imagier ensemble. Dès 18 mois, placez les pièces du Busy Book. Pour la maternelle, choisissez le cahier adapté à sa classe.</p>
               <div id="ages" role="group" aria-label="Filtrer par âge" className="ageChoices">
                 {["", "Dès 12 mois", "À partir de 18 mois", "3 - 4 ans", "4 - 5 ans"].map(value =>
                   <button type="button" key={value} aria-pressed={age === value}

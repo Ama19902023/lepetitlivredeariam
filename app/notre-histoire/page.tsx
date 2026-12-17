@@ -2,7 +2,7 @@ import Link from "next/link";
 import s from "./story.module.css";
 
 const title = "Notre histoire";
-const description = "Découvrez Les cahiers d’Ariam, des imagiers et des cahiers d’activités réutilisables à explorer ensemble, des premiers mots à la maternelle.";
+const description = "Découvrez Les cahiers d’Ariam, des imagiers et des cahiers papier réutilisables à explorer ensemble, des premiers mots à la maternelle.";
 const url = "/notre-histoire";
 const images = ["/ariam.jpg"];
 export const metadata = {
@@ -20,7 +20,7 @@ export default function Story() {
           <small>Notre histoire</small>
           <h1>« On le refait ? »</h1>
           <p>Cette petite question résume ce que nous cherchons à créer avec Les cahiers d’Ariam. Un jeu que l’enfant a envie de retrouver, une page qu’il peut refaire et un moment à partager avec vous.</p>
-          <p>Nous avons choisi des supports réutilisables pour laisser à chaque enfant le temps d’essayer, de changer d’avis et de recommencer à sa façon.</p>
+          <p>Nous avons choisi le papier pour ces petits gestes qui comptent. Tourner une page, déplacer une pièce, revenir en arrière. L’enfant peut refaire une activité autant de fois qu’il le souhaite, sans écran.</p>
         </div>
         <figure>
           <video controls playsInline preload="none" poster="/ariam.jpg" width="480" height="480" aria-describedby="demo">
@@ -39,6 +39,12 @@ export default function Story() {
         <h2>Des premiers mots à la maternelle</h2>
         <p>Avec nos imagiers, on peut commencer par montrer du doigt un fruit familier et chercher le même dans la cuisine. Avec les cahiers de maternelle, le doigt suit un chemin sur la page avant de laisser la place au crayon.</p>
         <p>Ces petits allers-retours entre le cahier et la maison nous ont donné envie de partager aussi des <Link href="/conseils"><u>idées de jeux avec les objets du quotidien</u></Link>. Pour l’une d’elles, deux paires de chaussettes suffisent.</p>
+      </section>
+      <section>
+        <h2>Du papier entre les mains</h2>
+        <p>Pour imaginer une activité, nous partons d’un geste. Sur la page des véhicules, par exemple, il faut pouvoir détacher le bateau, le tenir entre ses doigts et le poser sur les vagues.</p>
+        <p>Ce geste guide le dessin des pièces, leur découpe et leur place sur la page. Regardez <Link href="/produits/mon-busy-book#essai"><u>comment jouer avec le bateau</u></Link>, puis laissez votre enfant inventer son trajet.</p>
+        <p>Nos cahiers et imagiers sont proposés sur papier, avec la possibilité d’y ajouter un prénom. Nous préparons les commandes en 2 à 5 jours ouvrés.</p>
       </section>
       <aside>
         <h2>Et chez vous, à quoi joue-t-on ?</h2>

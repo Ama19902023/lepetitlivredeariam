@@ -1,3 +1,4 @@
+import { savings } from "@/lib/duos";
 import { supplement, validName } from "@/lib/prenom";
 import { NextResponse } from "next/server";
 
@@ -180,9 +181,11 @@ export async function POST(request: Request) {
       }
     `;
 
+    const discount = savings(items);
     const variables = {
       input: {
         lineItems,
+        ...(discount>0 ? {appliedDiscount:{title:"Offres duo",value:discount,valueType:"FIXED_AMOUNT"}} : {}),
       },
     };
 

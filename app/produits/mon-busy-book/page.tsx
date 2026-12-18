@@ -72,18 +72,54 @@ export default async function BusyBookPage() {
           background: "#fff",
         }}
       >
-        <div className="ariamDetailGrid"
+        <div className="ariamDetailGrid busyGrid"
           style={{
             width: "min(1320px, calc(100% - 40px))",
             margin: "0 auto",
             display: "grid",
             gridTemplateColumns: "1.05fr 0.95fr",
-            gap: "70px",
+            gap: "20px 70px",
             alignItems: "center",
           }}
         >
+          <style>{`
+            .busyIntro { grid-column:2; align-self:end; }
+            .busyPhotos { grid-column:1; grid-row:1 / 3; min-width:0; }
+            .busyShortcuts { display:none; }
+            .busyDemo { color:#365a46; font-weight:700; text-decoration:underline; }
+            @media (max-width:900px) {
+              .ariamDetailGrid.busyGrid { gap:16px !important; }
+              .busyIntro, .busyPhotos { grid-area:auto; }
+              .busyShortcuts { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin-top:12px; }
+              .busyShortcuts a { display:inline-flex; min-height:44px; align-items:center; }
+              .busyIntro > .busyDemo { display:none; }
+              .busyPhotos > div:first-child { gap:10px !important; }
+              .busyPhotos > div:first-child > div:first-child, .busyPhotos > div:first-child > div:first-child button { width:60px !important; }
+              .busyPhotos > div:first-child > div:first-child button { height:60px !important; }
+              .busyPhotos > div:first-child > div:last-child { min-width:0; }
+              .busyPhotos > div:first-child > div:last-child img { max-height:40vh; object-fit:contain !important; }
+            }
+          `}</style>
+          <div className="busyIntro">
+            <p style={{margin:"0 0 8px",color:"#365a46",fontSize:14,fontWeight:700}}>
+              Dès 18 mois avec un adulte · 28 activités sur papier
+            </p>
+            <h1 style={{margin:0,fontFamily:"Georgia, serif",fontSize:"clamp(42px, 5vw, 68px)",lineHeight:1.05,fontWeight:400,color:"#403228"}}>
+              Mon Busy Book
+            </h1>
+            <div className="busyShortcuts">
+              <a href="#choisir" style={{background:"#375942",color:"#fff",padding:"10px 16px",borderRadius:24,fontWeight:700}}>
+                {stock > 0 && numericPrice > 0 && shopifyProduct?.variantId ? "Choisir · " + price : "Voir la disponibilité"}
+              </a>
+              <a className="busyDemo" href="#essai">Voir la vidéo · 1 min</a>
+            </div>
+            <p style={{margin:"14px 0 8px",color:"#655348",fontSize:16,lineHeight:1.5}}>
+              « Où va le bateau ? » Votre enfant cherche la mer et pose le bateau sur les vagues. Ensemble, vous nommez les images et déplacez les pièces à son rythme.
+            </p>
+            <a className="busyDemo" href="#essai">Voir la démonstration · 1 min ↓</a>
+          </div>
           {/* GALERIE */}
-          <div>
+          <div className="busyPhotos">
             <ProductGallery
               images={[
                 {
@@ -102,91 +138,19 @@ export default async function BusyBookPage() {
             />
           </div>
 
-          {/* INFOS PRODUIT */}
-          <div id="choisir" style={{scrollMarginTop:20}}>
-            <span
-              style={{
-                display: "block",
-                marginBottom: "14px",
-                color: "#bd7c67",
-                fontSize: "12px",
-                fontWeight: 700,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-              }}
-            >
-              Cahier papier · Dès 18 mois · 28 activités
-            </span>
-
-            <h1
-              style={{
-                margin: 0,
-                fontFamily: "Georgia, serif",
-                fontSize: "clamp(42px, 5vw, 68px)",
-                lineHeight: 1.05,
-                fontWeight: 400,
-                color: "#403228",
-              }}
-            >
-              Mon Busy Book
-            </h1>
-
-            <p
-              style={{
-                marginTop: "24px",
-                color: "#756359",
-                fontSize: "18px",
-                lineHeight: 1.8,
-              }}
-            >
-              « Où va le bateau ? » Votre enfant prend la pièce, cherche l’eau sur la page et la pose sur les vagues. Au fil des 28 activités, il observe, nomme et associe les images à son rythme, sans écran.
-            </p>
-            <p style={{marginTop:12}}>
-              <a href="#essai" style={{color:"#365a46",fontWeight:700,textDecoration:"underline"}}>Voir une démonstration · 1 min ↓</a>
-            </p>
-
-            <div
-              style={{
-                marginTop: "30px",
-                display: "grid",
-                gap: "12px",
-                color: "#5f4f44",
-                fontSize: "15px",
-              }}
-            >
-              <Link href="/livraison">Préparation en 2 à 5 jours ouvrés · Livraison standard en France à 4,90 €, offerte dès 49 €</Link>
-            </div>
-
-            {/* PRIX + STOCK */}
-            <div style={{ marginTop: "30px" }}>
-              <div
-                style={{
-                  fontFamily: "Georgia, serif",
-                  fontSize: "34px",
-                  color: "#403228",
-                  marginBottom: "10px",
-                }}
-              >
+          <div id="choisir" tabIndex={-1} style={{scrollMarginTop:20,alignSelf:"start"}}>
+            <div style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:"6px 16px"}}>
+              <strong style={{fontFamily:"Georgia, serif",fontWeight:400,fontSize:32,color:"#403228"}}>
                 {price || "Prix indisponible"}
-              </div>
-
-              <div
-                style={{
-                  fontSize: "14px",
-                  fontWeight: 600,
-                  color:
-                    stock > 0
-                      ? "#4f7358"
-                      : "#b64c4c",
-                }}
-              >
-                {stock > 0
-                  ? `En stock — ${stock} disponible${
-                      stock > 1 ? "s" : ""
-                    }`
-                  : shopifyProduct ? "Rupture de stock" : "Disponibilité à vérifier"}
-              </div>
+              </strong>
+              <span style={{fontSize:15,fontWeight:600,color:stock > 0 ? "#365a46" : "#973d34"}}>
+                {stock > 0 ? "En stock" : shopifyProduct ? "Rupture de stock" : "Disponibilité à vérifier"}
+              </span>
             </div>
+            <p style={{margin:"8px 0 0",fontSize:15,lineHeight:1.5,color:"#59483c"}}>
+              Préparation en 2 à 5 jours ouvrés.<br />
+              <Link style={{textDecoration:"underline"}} href="/livraison">Livraison standard en France à 4,90 €, offerte dès 49 €.</Link>
+            </p>
 
             {/* PANIER */}
             {shopifyProduct?.variantId && numericPrice > 0 ? <AddToCartButton
@@ -273,7 +237,7 @@ export default async function BusyBookPage() {
           </details>)}
           <div style={{marginTop:24,display:"flex",gap:22,alignItems:"center",flexWrap:"wrap"}}>
             <a href="#choisir" style={{display:"inline-block",background:"#375942",color:"#fff",padding:"14px 22px",borderRadius:28,fontWeight:700}}>
-              {stock>0 && numericPrice>0 ? "Choisir Mon Busy Book · "+price : "Voir la disponibilité"}
+              {stock>0 && numericPrice>0 && shopifyProduct?.variantId ? "Choisir Mon Busy Book · "+price : "Voir la disponibilité"}
             </a>
             <Link href="/contact"><u>Poser une question</u></Link>
           </div>

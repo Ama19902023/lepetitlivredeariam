@@ -31,7 +31,7 @@ export default function ProductData({item,path,name,description,image}: Props) {
         deliveryTime: {
           "@type": "ShippingDeliveryTime",
           handlingTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" },
-          transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 7, unitCode: "DAY" }
+          transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" }
         }
       },
       availability: item.inventoryQuantity > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"

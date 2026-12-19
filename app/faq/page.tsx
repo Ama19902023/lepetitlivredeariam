@@ -25,6 +25,11 @@ import Link from "next/link";
 
 const questions = [
   {
+    question: "Où et comment fabriquez-vous les cahiers ?",
+    answer:
+      "Nous fabriquons nos cahiers de façon artisanale en France. Nous concevons les activités, imprimons les pages, plastifions et découpons les pièces, puis assemblons chaque cahier à la main.",
+  },
+  {
     question: "À partir de quel âge les cahiers sont-ils adaptés ?",
     answer:
       "Les produits sont conçus pour différents âges. Certains supports sont adaptés dès 12 mois, d’autres dès 18 mois ou à partir de 3 ans. L’âge recommandé est précisé sur chaque fiche produit.",

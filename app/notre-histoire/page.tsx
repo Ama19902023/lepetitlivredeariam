@@ -41,9 +41,10 @@ export default function Story() {
         <p>Ces petits allers-retours entre le cahier et la maison nous ont donné envie de partager aussi des <Link href="/conseils"><u>idées de jeux avec les objets du quotidien</u></Link>. Pour l’une d’elles, deux paires de chaussettes suffisent.</p>
       </section>
       <section>
-        <h2>Du papier entre les mains</h2>
+        <h2>Une fabrication artisanale en France</h2>
         <p>Pour imaginer une activité, nous partons d’un geste. Sur la page des véhicules, par exemple, il faut pouvoir détacher le bateau, le tenir entre ses doigts et le poser sur les vagues.</p>
-        <p>Ce geste guide le dessin des pièces, leur découpe et leur place sur la page. <Link href="/#univers"><u>Regardez une minute de jeu en famille</u></Link> pour découvrir d’autres activités.</p>
+        <p>Ce geste nous aide à choisir la forme du bateau et sa place sur la page. Nous réalisons toutes les étapes en France. Nous dessinons les activités, imprimons les pages, plastifions et découpons les pièces, puis assemblons chaque cahier à la main.</p>
+        <p><Link href="/#univers"><u>Regardez une minute de jeu en famille</u></Link> pour découvrir d’autres activités.</p>
         <p>Sur les cahiers personnalisés, le jeu commence dès la lettre d’Ariam. En Petite Section, elle invite votre enfant à faire des vagues avec la main. En Moyenne Section, elle lui propose de retrouver la première lettre de son prénom.</p>
       </section>
       <aside>

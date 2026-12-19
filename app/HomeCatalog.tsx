@@ -209,7 +209,7 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
         <section className="productsSection">
           <div className="container">
             <div className="sectionHeading">
-              <p className="eyebrow">ACTIVITÉS 100 % PAPIER</p>
+              <p className="eyebrow">ACTIVITÉS SUR PAPIER · FABRICATION ARTISANALE EN FRANCE</p>
 
               <div className="collectionTitle">
                 <h1>Nos cahiers</h1>
@@ -337,8 +337,8 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
             </figcaption>
           </figure>
           <p>Sur la page des véhicules du Busy Book, votre enfant détache le bateau et le pose sur les vagues. La fois suivante, demandez-lui qui voyage à bord.</p>
-          <p>Nos cahiers sont en papier. Nous préparons votre commande en <Link href="/livraison"><u>2 à 5 jours ouvrés avant expédition</u></Link>.</p>
-          <p><Link href="/notre-histoire">Lire notre histoire →</Link></p>
+          <p>Nous fabriquons chaque cahier en France, de la première esquisse à l’assemblage. Nous préparons votre commande en <Link href="/livraison"><u>2 à 5 jours ouvrés avant expédition</u></Link>.</p>
+          <p><Link href="/notre-histoire">Découvrir notre histoire et la fabrication des cahiers →</Link></p>
           <Link href="/produits/mon-busy-book">Découvrir les 28 activités du Busy Book →</Link>
         </section>
       </main>

@@ -80,7 +80,7 @@ export function AddToCartButton({
 
   return (
     <div style={{ marginTop: "16px" }}>
-      <p style={{marginBottom:12,color:"#365744",fontSize:15,fontWeight:600}}>Fabrication artisanale en France · 100 % papier</p>
+      <p style={{marginBottom:12,color:"#365744",fontSize:15,fontWeight:600}}>Support papier · Fabriqué à la main en France</p>
       {handle !== "pack-affiches-dapprentissage" && remaining > 0 && <section style={{background:"#f3f6ef",borderRadius:16,padding:16,marginBottom:16,color:"#304934"}}>
         <label style={{display:"flex",alignItems:"center",gap:10,cursor:"pointer"}}>
           <input type="checkbox" checked={custom} onChange={e=>{setCustom(e.target.checked);setAdded(false)}} style={{width:20,height:20,accentColor:"#365744"}}/>

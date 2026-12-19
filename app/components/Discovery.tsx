@@ -65,6 +65,12 @@ export default async function Discovery({path,handle,images,text}:Props){
         <details><summary>Combien coûte la livraison ?</summary><p>En France, la livraison standard coûte 4,90 €. Elle est offerte dès 49 € d’achat. Le montant final est confirmé au paiement.</p></details>
       </div>
     </section>
+    <section aria-labelledby="parent-feedback" className={s.tint}>
+      <h2 id="parent-feedback">Les parents parlent des cahiers d’Ariam</h2>
+      <p>Des témoignages sur notre collection, recueillis auprès de nos clients.</p>
+      <blockquote style={{margin:"16px 0",lineHeight:1.7}}>« Mon fils aime beaucoup merci encore ☺️ »</blockquote>
+      <Link href="/#avis">Lire les autres témoignages →</Link>
+    </section>
     <RelatedProducts path={path} />
     <div className={s.bottom}><a href="#choisir">{available?"Choisir ce produit · "+price:"Voir la disponibilité"}</a><Link href="/contact">Poser une question</Link></div>
   </main>;

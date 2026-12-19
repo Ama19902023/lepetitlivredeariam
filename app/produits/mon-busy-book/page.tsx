@@ -244,6 +244,14 @@ export default async function BusyBookPage() {
           </div>
         </div>
       </section>
+    <section aria-labelledby="parent-feedback" style={{background:"#f7f4eb",padding:"32px 20px",color:"#365a46"}}>
+      <div style={{maxWidth:790,margin:"auto"}}>
+        <h2 id="parent-feedback" style={{font:"normal 30px Georgia,serif"}}>Les parents parlent des cahiers d’Ariam</h2>
+        <p>Des témoignages sur notre collection, recueillis auprès de nos clients.</p>
+        <blockquote style={{margin:"16px 0",lineHeight:1.7}}>« Mon fils aime beaucoup merci encore ☺️ »</blockquote>
+        <Link href="/#avis"><u>Lire les autres témoignages →</u></Link>
+      </div>
+    </section>
     <RelatedProducts path="/produits/mon-busy-book" />
     </main>
   );

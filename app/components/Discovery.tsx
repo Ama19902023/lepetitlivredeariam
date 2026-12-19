@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { personalizedBooks } from "@/lib/prenom";
 import RelatedProducts from "@/app/components/RelatedProducts";
 import ProductData from "./ProductData";
@@ -33,7 +34,7 @@ export default async function Discovery({path,handle,images,text}:Props){
     <ProductData item={item} path={path} name={name} description={intro} image={images[0].src}/>
     <nav aria-label="Boutique"><Link href="/">← Tous les cahiers</Link><Link href="/panier">Mon panier →</Link></nav>
     <section className={s.grid}>
-      <div className={s.gallery}>{images.length>1?<ProductGallery images={images}/>:<a href={images[0].src} target="_blank" rel="noopener"><img src={images[0].src} alt={images[0].alt}/>Agrandir la photo dans un nouvel onglet</a>}</div>
+      <div className={s.gallery}>{images.length>1?<ProductGallery images={images}/>:<a href={images[0].src} target="_blank" rel="noopener"><Image width={800} height={800} loading="eager" fetchPriority="high" sizes="(max-width: 900px) 95vw, 600px" style={{width:"100%",height:"auto"}} src={images[0].src} alt={images[0].alt}/>Agrandir la photo dans un nouvel onglet</a>}</div>
       <div id="choisir">
         <small>{age} · {format}</small><h1>{name}</h1>
         <p>{intro}</p>

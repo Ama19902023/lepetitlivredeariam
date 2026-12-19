@@ -1,3 +1,4 @@
+import Image from "next/image";
 import RelatedProducts from "@/app/components/RelatedProducts";
 import ProductData from "@/app/components/ProductData";
 import type { Metadata } from "next";
@@ -218,7 +219,7 @@ export default async function BusyBookPage() {
             <p>Pour varier le jeu, inversez les rôles. À lui de vous montrer une image et à vous de la nommer !</p>
           </div>
           <a href="/products/busy-book-activites.jpg" target="_blank" rel="noopener" style={{textAlign:"center"}}>
-            <img loading="lazy" src="/products/busy-book-activites.jpg" alt="Exemples de pages sur les animaux, les couleurs et les formes" style={{width:"100%",display:"block",marginBottom:10}}/>
+            <Image width={720} height={720} sizes="(max-width: 900px) 95vw, 560px" loading="lazy" src="/products/busy-book-activites.jpg" alt="Exemples de pages sur les animaux, les couleurs et les formes" style={{width:"100%",height:"auto",display:"block",marginBottom:10}}/>
             <u>Agrandir les pages dans un nouvel onglet</u>
           </a>
         </div>

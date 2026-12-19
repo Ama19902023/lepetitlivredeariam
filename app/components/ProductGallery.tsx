@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 type ProductImage = {
@@ -77,7 +78,7 @@ export default function ProductGallery({
                 cursor: "zoom-in",
               }}
             >
-              <img
+              <Image width={88} height={88} sizes="88px"
                 src={image.src}
                 alt={image.alt}
                 style={{
@@ -107,10 +108,12 @@ export default function ProductGallery({
               display: "block",
             }}
           >
-            <img
+            <Image width={800} height={800} loading="eager" fetchPriority="high"
+              sizes="(max-width: 900px) 80vw, 560px"
               src={selected.src}
               alt={selected.alt}
               style={{
+                height: "auto",
                 width: "100%",
                 display: "block",
                 objectFit: "contain",

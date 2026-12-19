@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { personalizedBooks, supplement } from "@/lib/prenom";
@@ -250,7 +251,7 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
                           const item = catalog[book.handle];
                           return (
                             <Link key={book.handle} href={product.href}>
-                              <img src={product.image} alt="" width={64} height={76} style={{width:64,height:76,objectFit:"contain"}} />
+                              <Image sizes="64px" src={product.image} alt="" width={64} height={76} style={{width:64,height:76,objectFit:"contain"}} />
                               <span>
                                 <strong>{book.title} →</strong><br />
                                 <span style={{fontSize:14}}>{product.age}</span><br />
@@ -289,8 +290,8 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
             </div>
 
             <div className="realProductGrid">
-              {matches.map((product) => (
-                <ProductCard key={product.id} product={product} price={prices[product.href]} />
+              {matches.map((product, index) => (
+                <ProductCard first={index === 0} key={product.id} product={product} price={prices[product.href]} />
               ))}
             </div>
           </div>
@@ -312,7 +313,7 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
             return <article key={d.title} style={{padding:24,borderRadius:20,background:"#f7f4eb",color:"#365a46"}}>
               <p>{d.age}</p><h3 style={{fontSize:22,marginBlock:10}}>{d.title}</h3>
               <div style={{display:"flex",gap:12}}>{pair.map(p=><Link key={p.handle} href={"/produits/"+p.handle} style={{flex:1,fontSize:14,textDecoration:"underline"}}>
-                <img src={p.image} alt="" style={{width:"100%",height:148,objectFit:"contain",display:"block",marginBottom:8}}/>{p.title}</Link>)}</div>
+                <Image width={320} height={148} sizes="(max-width: 600px) 42vw, 280px" src={p.image} alt="" style={{width:"100%",height:148,objectFit:"contain",display:"block",marginBottom:8}}/>{p.title}</Link>)}</div>
               <p style={{marginBlock:16}}><strong style={{fontSize:24}}>{euros(full-d.discount/100)}</strong> · Vous économisez {euros(d.discount/100)}</p>
               <button type="button" disabled={!available} style={{background:"#365a46",color:"white",borderRadius:28,padding:"13px 20px",opacity:available?1:0.55,cursor:available?"pointer":"default"}} onClick={()=>{
                 pair.forEach(addItem);setAdded(d.title);void trackCart("add_to_cart",pair);
@@ -470,7 +471,7 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
   );
 }
 
-function ProductCard({ product, price }: { product: Product; price?: string }) {
+function ProductCard({ product, price, first }: { first: boolean; product: Product; price?: string }) {
   const [showSecondImage, setShowSecondImage] = useState(false);
 
   const displayedImage =
@@ -486,7 +487,11 @@ function ProductCard({ product, price }: { product: Product; price?: string }) {
         aria-label={product.title}
       >
         <div className="productImageWrapper">
-          <img
+          <Image
+            fill
+            sizes="(max-width: 768px) 95vw, (max-width: 1100px) 46vw, 420px"
+            loading={first ? "eager" : "lazy"}
+            fetchPriority={first ? "high" : "auto"}
             src={displayedImage}
             alt={product.title}
             className="productImage"

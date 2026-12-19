@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { personalizedBooks, supplement } from "@/lib/prenom";
 import { duos } from "@/lib/duos";
 import { useCart } from "./components/CartProvider";
 import { trackCart } from "./components/analytics";
@@ -215,10 +216,57 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
                 {design !== "b" && <Link href="/livraison">Livraison en France · 4,90 € ou offerte dès 49 €</Link>}
               </div>
 
-              <p style={{margin:"10px 0 16px",lineHeight:1.55,color:"#375942"}}>Dès 12 mois, feuilletez un imagier ensemble. Dès 18 mois, placez les pièces du Busy Book. Pour la maternelle, choisissez le cahier adapté à sa classe.</p>
-              {showDuos && !age && !query && <a href="#duos" style={{display:"inline-block",background:"#365a46",color:"white",padding:"12px 20px",borderRadius:28,marginBottom:16,fontWeight:600,lineHeight:1.5}}>
-                {availableDuos.length===1?"Voir le duo à":"Voir les duos dès"} {euros(minimum)} ↓
-              </a>}
+              {!age && !query && (
+                <section aria-labelledby="giftTitle" style={{margin:"14px 0",color:"#365a46"}}>
+                  <h2 id="giftTitle" style={{fontFamily:"Georgia, serif",fontWeight:400,fontSize:"clamp(21px, 2.2vw, 30px)",lineHeight:1.2,margin:0}}>
+                    Un cahier qui porte son prénom et raconte ses premières découvertes
+                  </h2>
+                  <p style={{margin:"8px 0 14px",lineHeight:1.5,color:"#59483c"}}>
+                    Pour {supplement} € de plus par cahier, offrez-lui son prénom sur la couverture, une lettre d’Ariam et un diplôme avec votre petit mot.
+                  </p>
+                  <div className="ariamGiftActions">
+                    <style>{`
+                      .ariamGiftActions { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:flex-start; }
+                      .ariamGiftActions details { max-width:100%; min-width:0; }
+                      .ariamGiftActions summary { list-style:none; cursor:pointer; padding:12px 18px; background:#365a46; color:white; border-radius:24px; text-align:center; font-weight:600; line-height:1.4; }
+                      .ariamGiftActions summary::-webkit-details-marker { display:none; }
+                      .ariamGiftActions summary::after { content:" ＋"; }
+                      .ariamGiftActions details[open] summary::after { content:" −"; }
+                      .ariamGiftActions details[open] { width:100%; }
+                      .ariamGiftActions details[open] summary { width:fit-content; }
+                      .ariamGiftBooks { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:12px; }
+                      .ariamGiftBooks a { display:flex; align-items:center; gap:12px; padding:12px; text-align:left; color:#365a46; background:#faf6ee; border-radius:14px; }
+                      .ariamGiftBooks a:hover strong, .ariamGiftBooks a:focus-visible strong { text-decoration:underline; }
+                    `}</style>
+                    <details>
+                      <summary>Découvrir nos cahiers personnalisables</summary>
+                      <p style={{margin:"14px 0 10px",lineHeight:1.5}}>Choisissez un cahier, puis cochez « Personnaliser mon cahier ». Les prix ci-dessous incluent la personnalisation, hors livraison.</p>
+                      <div className="ariamGiftBooks">
+                        {personalizedBooks.map(book => {
+                          const slug = book.handle === "mon-cahier-dactivites-moyenne-section"
+                            ? "mon-cahier-d-activites-moyenne-section" : book.handle;
+                          const product = products.find(p => p.href === "/produits/" + slug);
+                          if (!product) return null;
+                          const item = catalog[book.handle];
+                          return (
+                            <Link key={book.handle} href={product.href}>
+                              <img src={product.image} alt="" width={64} height={76} style={{width:64,height:76,objectFit:"contain"}} />
+                              <span>
+                                <strong>{book.title} →</strong><br />
+                                <span style={{fontSize:14}}>{product.age}</span><br />
+                                {item ? euros(item.price + supplement) : "Voir la disponibilité"}
+                              </span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </details>
+                    {showDuos && <a href="#duos" style={{padding:"12px 0",lineHeight:1.5,fontWeight:600,textDecoration:"underline"}}>
+                      {availableDuos.length===1?"Voir le duo à":"Voir les duos dès"} {euros(minimum)} ↓
+                    </a>}
+                  </div>
+                </section>
+              )}
               <div id="ages" role="group" aria-label="Filtrer par âge" className="ageChoices">
                 {["", "Dès 12 mois", "À partir de 18 mois", "3 - 4 ans", "4 - 5 ans"].map(value =>
                   <button type="button" key={value} aria-pressed={age === value}

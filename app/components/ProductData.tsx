@@ -23,6 +23,17 @@ export default function ProductData({item,path,name,description,image}: Props) {
     brand: { "@type": "Brand", name: "Les cahiers d’Ariam" },
     offers: {
       "@type": "Offer", url, priceCurrency: "EUR", price: price.toFixed(2),
+      // Standard delivery for this offer. The cart threshold applies to the whole order.
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "FR" },
+        shippingRate: { "@type": "MonetaryAmount", value: price >= 49 ? 0 : 4.9, currency: "EUR" },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 7, unitCode: "DAY" }
+        }
+      },
       availability: item.inventoryQuantity > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
     }
   };

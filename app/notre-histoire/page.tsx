@@ -43,12 +43,12 @@ export default function Story() {
       <section>
         <h2>Du papier entre les mains</h2>
         <p>Pour imaginer une activité, nous partons d’un geste. Sur la page des véhicules, par exemple, il faut pouvoir détacher le bateau, le tenir entre ses doigts et le poser sur les vagues.</p>
-        <p>Ce geste guide le dessin des pièces, leur découpe et leur place sur la page. Regardez <Link href="/produits/mon-busy-book#essai"><u>comment jouer avec le bateau</u></Link>, puis laissez votre enfant inventer son trajet.</p>
-        <p>Nos cahiers et imagiers sont proposés sur papier, avec la possibilité d’y ajouter un prénom. Nous préparons les commandes en 2 à 5 jours ouvrés.</p>
+        <p>Ce geste guide le dessin des pièces, leur découpe et leur place sur la page. <Link href="/#univers"><u>Regardez une minute de jeu en famille</u></Link> pour découvrir d’autres activités.</p>
+        <p>Sur les cahiers personnalisés, le jeu commence dès la lettre d’Ariam. En Petite Section, elle invite votre enfant à faire des vagues avec la main. En Moyenne Section, elle lui propose de retrouver la première lettre de son prénom.</p>
       </section>
       <aside>
         <h2>Et chez vous, à quoi joue-t-on ?</h2>
-        <p>Racontez-nous l’activité que votre enfant réclame encore et encore. Vos idées et vos questions sont les bienvenues.</p>
+        <p>Quelle page votre enfant aime-t-il refaire ? Qu’aimeriez-vous améliorer ? Écrivez-nous en précisant le cahier utilisé. Nous vous demanderons votre accord avant de publier votre avis.</p>
         <Link className={s.button} href="/contact">Nous écrire</Link>
       </aside>
     </main>

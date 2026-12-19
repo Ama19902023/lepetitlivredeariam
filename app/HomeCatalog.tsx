@@ -261,6 +261,7 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
                         })}
                       </div>
                     </details>
+                    <a href="#univers" style={{padding:"12px 0",fontWeight:600,lineHeight:1.5,textDecoration:"underline"}}>Voir la vidéo · 1 min ↓</a>
                     {showDuos && <a href="#duos" style={{padding:"12px 0",lineHeight:1.5,fontWeight:600,textDecoration:"underline"}}>
                       {availableDuos.length===1?"Voir le duo à":"Voir les duos dès"} {euros(minimum)} ↓
                     </a>}
@@ -321,12 +322,12 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
           })}</div>
           <p style={{marginTop:16}}>Remise automatique par paire complète, même pour les articles ajoutés séparément. Si elle fait passer votre panier sous 49 €, nous la limitons pour conserver la livraison standard offerte en France.</p>
         </section>}
-        <section className="ariamStory" id="univers">
+        <section className="ariamStory" id="univers" tabIndex={-1} style={{scrollMarginTop:16}}>
           <p className="eyebrow">NOTRE UNIVERS</p>
-          <h2>Observer, choisir, recommencer</h2>
+          <h2>Une minute avec nos cahiers</h2>
           <figure style={{margin:"1.25rem auto",maxWidth:420}}>
             <video controls playsInline preload="none" poster="/ariam.jpg" width="480" height="480"
-              aria-label="Une minute d’activités en famille, vidéo sans son" aria-describedby="demo-description"
+              aria-label="Une minute d’activités en famille" aria-describedby="demo-description"
               style={{display:"block",width:"100%",height:"auto",borderRadius:18,background:"#eee9dd"}}>
               <source src="/ariam.mp4" type="video/mp4"/>
               <a href="/ariam.mp4">Ouvrir la vidéo</a>
@@ -335,7 +336,8 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
               En une minute, regardez un enfant associer les formes et les couleurs et s’exercer à tracer des chiffres et des lettres.
             </figcaption>
           </figure>
-          <p>Dans un imagier, on cherche ensemble un animal familier. Avec le Busy Book, on détache une pièce et on lui trouve sa place. En maternelle, on explore les lettres et les quantités. Chaque cahier propose une nouvelle façon de jouer ensemble.</p>
+          <p>Sur la page des véhicules du Busy Book, votre enfant détache le bateau et le pose sur les vagues. La fois suivante, demandez-lui qui voyage à bord.</p>
+          <p>Nos cahiers sont en papier. Nous préparons votre commande en <Link href="/livraison"><u>2 à 5 jours ouvrés avant expédition</u></Link>.</p>
           <p><Link href="/notre-histoire">Lire notre histoire →</Link></p>
           <Link href="/produits/mon-busy-book">Découvrir les 28 activités du Busy Book →</Link>
         </section>

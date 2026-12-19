@@ -30,6 +30,21 @@ const questions = [
       "Les produits sont conçus pour différents âges. Certains supports sont adaptés dès 12 mois, d’autres dès 18 mois ou à partir de 3 ans. L’âge recommandé est précisé sur chaque fiche produit.",
   },
   {
+    question: "Que reçoit mon enfant avec la personnalisation à 10 € ?",
+    answer:
+      "Pour le Busy Book et les cahiers de Petite et Moyenne Section, le prénom de votre enfant apparaît sur la couverture, dans la lettre d’Ariam et sur son diplôme. Vous pouvez ajouter un petit mot de 80 caractères maximum sur le diplôme. Le supplément de 10 € s’applique à chaque exemplaire.",
+  },
+  {
+    question: "Comment offrir deux cahiers avec des messages différents ?",
+    answer:
+      "Choisissez « Personnaliser mon cahier », saisissez le premier prénom et la dédicace, puis ajoutez un exemplaire au panier. Recommencez pour le second. Si vous augmentez simplement la quantité, les deux cahiers porteront le même prénom et le même message.",
+  },
+  {
+    question: "Quand ma commande sera-t-elle expédiée ?",
+    answer:
+      "Nous préparons les commandes en 2 à 5 jours ouvrés. Prévoyez ensuite le temps de livraison du transporteur.",
+  },
+  {
     question: "Les activités sont-elles réutilisables ?",
     answer:
       "Selon le produit, certaines activités sont conçues pour être manipulées plusieurs fois. Les détails sont indiqués sur chaque fiche.",

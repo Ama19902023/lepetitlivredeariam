@@ -323,6 +323,20 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
           })}</div>
           <p style={{marginTop:16}}>Remise automatique par paire complète, même pour les articles ajoutés séparément. Si elle fait passer votre panier sous 49 €, nous la limitons pour conserver la livraison standard offerte en France.</p>
         </section>}
+        {!age && !query && <section id="avis" className="container" aria-labelledby="avis-title" style={{paddingBlock:32}}>
+          <p className="eyebrow">VOS RETOURS</p>
+          <h2 id="avis-title" style={{fontFamily:"Georgia, serif",fontSize:30,color:"#365a46",marginBottom:16}}>Les parents nous font confiance</h2>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,260px),1fr))",gap:16}}>
+            {[
+              "Un très grand merci pour votre livret, mon fils a adoré et a voulu tout faire dès que je suis rentrée de l’école.",
+              "Ils sont géniaux beau travail à vous ils sont bien soignés bien coloré et l’emballage également 🙌🏻🥰.",
+              "Mon fils aime beaucoup merci encore ☺️"
+            ].map((quote,i)=><figure key={i} style={{margin:0,padding:24,borderRadius:18,background:"#f7f4eb",color:"#365a46"}}>
+              <blockquote style={{margin:0,lineHeight:1.7}}>« {quote} »</blockquote>
+              <figcaption style={{marginTop:14,fontSize:14,color:"#59483c"}}>Témoignage client</figcaption>
+            </figure>)}
+          </div>
+        </section>}
         <section className="ariamStory" id="univers" tabIndex={-1} style={{scrollMarginTop:16}}>
           <p className="eyebrow">NOTRE UNIVERS</p>
           <h2>Une minute avec nos cahiers</h2>

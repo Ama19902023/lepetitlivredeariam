@@ -43,6 +43,19 @@ export function AddToCartButton({
   const disabled = !variantId || remaining <= 0;
   const count = Math.min(quantity, remaining);
 
+  const previewName = custom && !invalid ? firstName : undefined;
+  const previewMessage = custom ? dedication : book?.message;
+  const preview = book && (!custom || previewName) && (
+    <div style={{background:"#fffdf8",padding:16,marginTop:10,lineHeight:1.55,borderRadius:12,overflowWrap:"anywhere",color:"#42362c"}}>
+      <strong>La lettre d’Ariam</strong>
+      <p>Bonjour {previewName || "Lina"} ! {book.letter}</p>
+      <hr style={{margin:"12px 0",border:0,borderTop:"1px solid #e5dccb"}}/>
+      <strong>Diplôme de réussite décerné à {previewName || "Lina"}</strong>
+      <p>Bravo pour ta curiosité !</p>
+      {previewMessage && <em>« {previewMessage} »</em>}
+    </div>
+  );
+
   function handleAddToCart() {
     if (!variantId || disabled || invalid) return;
 
@@ -66,25 +79,19 @@ export function AddToCartButton({
   }
 
   return (
-    <div style={{ marginTop: "30px" }}>
+    <div style={{ marginTop: "16px" }}>
+      <p style={{marginBottom:12,color:"#365744",fontSize:15,fontWeight:600}}>Fabrication artisanale en France · 100 % papier</p>
       {handle !== "pack-affiches-dapprentissage" && remaining > 0 && <section style={{background:"#f3f6ef",borderRadius:16,padding:16,marginBottom:16,color:"#304934"}}>
         <label style={{display:"flex",alignItems:"center",gap:10,cursor:"pointer"}}>
           <input type="checkbox" checked={custom} onChange={e=>{setCustom(e.target.checked);setAdded(false)}} style={{width:20,height:20,accentColor:"#365744"}}/>
-          <strong>{book ? "Personnaliser mon cahier" : "Ajouter un prénom"} (+10 € par exemplaire)</strong>
+          <strong>{book ? "Personnaliser mon cahier" : "Personnaliser avec un prénom"} (+{supplement} € par exemplaire)</strong>
         </label>
         {book && <>
-          <p style={{marginTop:8,lineHeight:1.5}}>Son prénom sur la couverture, une lettre d’Ariam et un diplôme avec votre petit mot si vous le souhaitez.</p>
-          <details style={{marginTop:10}}>
+          <p style={{marginTop:8,lineHeight:1.5}}>Son prénom sur la couverture, dans la lettre d’Ariam et sur le diplôme. Vous pouvez aussi y glisser un petit mot.</p>
+          {!custom && <details style={{marginTop:10}}>
             <summary style={{cursor:"pointer",textDecoration:"underline"}}>Voir un exemple avec Lina</summary>
-            <div style={{background:"white",padding:16,marginTop:8,lineHeight:1.55}}>
-              <strong>La lettre d’Ariam</strong>
-              <p>Bonjour Lina ! {book.letter}</p>
-              <hr style={{margin:"12px 0"}}/>
-              <strong>Diplôme de réussite décerné à Lina</strong>
-              <p>Bravo pour ta curiosité !</p>
-              <em>« {book.message} »</em>
-            </div>
-          </details>
+            {preview}
+          </details>}
         </>}
         {custom && <>
           <label style={{display:"block",marginTop:12}}>Prénom à inscrire
@@ -97,7 +104,11 @@ export function AddToCartButton({
               style={{display:"block",width:"100%",background:"white",fontSize:16,padding:12,border:"1px solid #718572",borderRadius:8}}/>
             <small>{message.length}/80 caractères</small>
           </label>}
-          <p>Chaque exemplaire aura la même personnalisation. Pour la changer, ajoutez un autre cahier séparément.</p>
+          {book && previewName && <div style={{marginBottom:14}}>
+            <strong>Aperçu de votre texte</strong>
+            {preview}
+          </div>}
+          {count > 1 && <p>Chaque exemplaire aura la même personnalisation. Pour la changer, ajoutez un autre cahier séparément.</p>}
           <p>Vérifiez l’orthographe. Les articles personnalisés sont exclus du droit de rétractation. Les garanties légales restent applicables.</p>
           <strong aria-live="polite">Total hors livraison · {(unit*count).toLocaleString("fr-FR",{style:"currency",currency:"EUR"})}</strong>
         </>}

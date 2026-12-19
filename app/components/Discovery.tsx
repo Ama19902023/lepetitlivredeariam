@@ -1,3 +1,4 @@
+import { personalizedBooks } from "@/lib/prenom";
 import RelatedProducts from "@/app/components/RelatedProducts";
 import ProductData from "./ProductData";
 import Link from "next/link";
@@ -54,7 +55,7 @@ export default async function Discovery({path,handle,images,text}:Props){
     <section className={s.grid}>
       <div><small>Dans votre colis</small><h2>{format}</h2>
         <p>{posters?"Vous recevez les affiches imprimées, à installer dans le coin jeux ou la chambre.":"Vous recevez « "+name+" » chez vous. Ouvrez-le ensemble et commencez par la page qui attire son regard."}</p>
-        {!posters && <p>Pour offrir un exemplaire à son nom, cochez « Ajouter un prénom » avant de le mettre au panier. Comptez 10 € de plus par exemplaire.</p>}
+        {personalizedBooks.some(entry => entry.handle === handle) ? <p>Pour 10 € de plus par exemplaire, cochez « Personnaliser mon cahier ». Le prénom figure sur la couverture, la lettre et le diplôme. Vous pouvez ajouter une dédicace de 80 caractères maximum. Pour deux messages différents, ajoutez chaque cahier séparément.</p> : !posters && <p>Pour offrir un exemplaire à son nom, cochez « Ajouter un prénom » avant de le mettre au panier. Comptez 10 € de plus par exemplaire.</p>}
         <a href="#choisir">{posters?"Choisir les affiches ↑":"Choisir avec ou sans prénom ↑"}</a>
       </div>
       <div><h2>Avant de choisir</h2>

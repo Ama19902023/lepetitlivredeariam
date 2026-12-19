@@ -50,6 +50,7 @@ async function getAdminAccessToken() {
 
 type CheckoutItem = {
   firstName?: string;
+  dedication?: string;
   variantId: number | string;
   quantity: number;
 };
@@ -130,9 +131,19 @@ export async function POST(request: Request) {
           (raw !== undefined && (!validName(name) || variantId.endsWith("/55395545743702")))) {
         return NextResponse.json({ok:false,error:"Quantité ou prénom incorrect"},{status:400});
       }
-      lineItems.push({variantId, quantity, ...(name ? {customAttributes:[{key:"Prénom",value:name}]} : {})});
+      const busy = variantId === "gid://shopify/ProductVariant/55395430236502";
+      const note = item.dedication;
+      if (note !== undefined && (!busy || !name || typeof note !== "string" ||
+          note.length > 80 || /[\u0000-\u001f\u007f]/u.test(note))) {
+        return NextResponse.json({ok:false,error:"Dédicace incorrecte"},{status:400});
+      }
+      const dedication = note?.normalize("NFC").trim();
+      const customAttributes = [{key:"Prénom",value:name}];
+      if (busy && name) customAttributes.push({key:"Personnalisation",value:"Couverture, lettre d’Ariam et diplôme"});
+      if (dedication) customAttributes.push({key:"Dédicace",value:dedication});
+      lineItems.push({variantId, quantity, ...(name ? {customAttributes} : {})});
       if (name) lineItems.push({
-        title:"Personnalisation prénom", quantity, requiresShipping:false,
+        title:busy ? "Personnalisation Mon Busy Book" : "Personnalisation prénom", quantity, requiresShipping:false,
         originalUnitPriceWithCurrency:{amount:supplement.toFixed(2),currencyCode:"EUR"}
       });
     }

@@ -31,6 +31,9 @@ export function AddToCartButton({
   const remaining = Math.max(0, stock - items.reduce((n,i)=>n+(i.variantId===variantId ? i.quantity : 0),0));
   const [custom,setCustom] = useState(false);
   const [name,setName] = useState("");
+  const busy = handle === "mon-busy-book";
+  const [message,setMessage] = useState("");
+  const dedication = busy && custom ? message.normalize("NFC").trim() || undefined : undefined;
   const firstName = custom ? name.normalize("NFC").trim() : undefined;
   const invalid = custom && !validName(firstName || "");
   const unit = price + (custom ? supplement : 0);
@@ -48,7 +51,7 @@ export function AddToCartButton({
       handle,
       title,
       price: unit,
-      firstName,
+      firstName, dedication,
       image,
       quantity: count,
       maxQuantity: stock,
@@ -57,7 +60,7 @@ export function AddToCartButton({
     trackCart("add_to_cart", [line]);
     setQuantity(1);
 
-    setCustom(false); setName("");
+    setCustom(false); setName(""); setMessage("");
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
   }
@@ -67,13 +70,34 @@ export function AddToCartButton({
       {handle !== "pack-affiches-dapprentissage" && remaining > 0 && <section style={{background:"#f3f6ef",borderRadius:16,padding:16,marginBottom:16,color:"#304934"}}>
         <label style={{display:"flex",alignItems:"center",gap:10,cursor:"pointer"}}>
           <input type="checkbox" checked={custom} onChange={e=>{setCustom(e.target.checked);setAdded(false)}} style={{width:20,height:20,accentColor:"#365744"}}/>
-          <strong>Ajouter un prénom (+10 € par exemplaire)</strong>
+          <strong>{busy ? "Personnaliser mon cahier" : "Ajouter un prénom"} (+10 € par exemplaire)</strong>
         </label>
+        {busy && <>
+          <p style={{marginTop:8,lineHeight:1.5}}>Son prénom sur la couverture, une lettre d’Ariam et un diplôme avec votre petit mot si vous le souhaitez.</p>
+          <details style={{marginTop:10}}>
+            <summary style={{cursor:"pointer",textDecoration:"underline"}}>Voir un exemple avec Lina</summary>
+            <div style={{background:"white",padding:16,marginTop:8,lineHeight:1.55}}>
+              <strong>La lettre d’Ariam</strong>
+              <p>Bonjour Lina ! J’ai un petit bateau. Tu veux le voir ? Il se cache dans ton cahier !</p>
+              <hr style={{margin:"12px 0"}}/>
+              <strong>Diplôme de réussite décerné à Lina</strong>
+              <p>Bravo pour ta curiosité !</p>
+              <em>« On adore quand tu fais le bruit des vagues ! On t’aime, Papa et Maman. »</em>
+            </div>
+          </details>
+        </>}
         {custom && <>
           <label style={{display:"block",marginTop:12}}>Prénom à inscrire
           <input value={name} onChange={e=>setName(e.target.value)} autoComplete="off" maxLength={30} placeholder="Ex. Lina" style={{display:"block",width:"100%",background:"white",fontSize:16,padding:12,border:"1px solid #718572",borderRadius:8}}/></label>
           {invalid && name && <small role="alert">Utilisez des lettres, espaces, apostrophes ou traits d’union.</small>}
-          <p>Même prénom sur chaque exemplaire. Pour un autre prénom, ajoutez le cahier à nouveau.</p>
+          {busy && <label style={{display:"block",margin:"14px 0"}}>
+            Votre dédicace sur le diplôme (facultatif)
+            <input type="text" autoComplete="off" maxLength={80} value={message} onChange={e=>setMessage(e.target.value)}
+              placeholder="Ex. On t’aime, Papa et Maman."
+              style={{display:"block",width:"100%",background:"white",fontSize:16,padding:12,border:"1px solid #718572",borderRadius:8}}/>
+            <small>{message.length}/80 caractères</small>
+          </label>}
+          <p>Chaque exemplaire aura la même personnalisation. Pour la changer, ajoutez un autre cahier séparément.</p>
           <p>Vérifiez l’orthographe. Les articles personnalisés sont exclus du droit de rétractation. Les garanties légales restent applicables.</p>
           <strong aria-live="polite">Total hors livraison · {(unit*count).toLocaleString("fr-FR",{style:"currency",currency:"EUR"})}</strong>
         </>}

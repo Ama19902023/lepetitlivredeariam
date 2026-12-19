@@ -111,6 +111,7 @@ export default function CartPage() {
           items: items.map((item) => ({
             variantId: item.variantId,
             firstName: item.firstName,
+            dedication: item.dedication,
             quantity: item.quantity,
           })),
         }),
@@ -240,7 +241,7 @@ export default function CartPage() {
           <div>
             {items.map((item) => (
               <article
-                key={String(item.variantId) + (item.firstName || "")} className="ariamCartRow"
+                key={JSON.stringify([item.variantId,item.firstName,item.dedication])} className="ariamCartRow"
                 style={{
                   display: "grid",
                   gridTemplateColumns: "130px 1fr",
@@ -287,6 +288,7 @@ export default function CartPage() {
                         >
                           {item.title}
                           {item.firstName && <span style={{display:"block",fontSize:15,overflowWrap:"anywhere"}}>Prénom · {item.firstName} (+10 € inclus par exemplaire)</span>}
+                          {item.dedication && <span style={{display:"block",fontSize:15,overflowWrap:"anywhere"}}>Dédicace · {item.dedication}</span>}
                         </h2>
                       </Link>
 
@@ -336,7 +338,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => {
-                          setQuantity(item.variantId, item.quantity - 1, item.firstName);
+                          setQuantity(item.variantId, item.quantity - 1, item.firstName, item.dedication);
                           void trackCart("remove_from_cart", [{...item, quantity: 1}]);
                         }}
                         disabled={item.quantity <= 1}
@@ -367,7 +369,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => {
-                          setQuantity(item.variantId, item.quantity + 1, item.firstName);
+                          setQuantity(item.variantId, item.quantity + 1, item.firstName, item.dedication);
                           void trackCart("add_to_cart", [{...item, quantity: 1}]);
                         }}
                         disabled={
@@ -391,7 +393,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => {
-                        removeItem(item.variantId, item.firstName);
+                        removeItem(item.variantId, item.firstName, item.dedication);
                         void trackCart("remove_from_cart", [item]);
                       }}
                       style={{

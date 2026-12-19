@@ -13,6 +13,7 @@ import {
 
 export type CartItem = {
   firstName?: string;
+  dedication?: string;
   variantId: number;
   handle: string;
   title: string;
@@ -29,10 +30,10 @@ type CartContextType = {
   subtotal: number;
 
   addItem: (item: CartItem) => void;
-  removeItem: (variantId: number, firstName?: string) => void;
+  removeItem: (variantId: number, firstName?: string, dedication?: string) => void;
   setQuantity: (
     variantId: number,
-    quantity: number, firstName?: string
+    quantity: number, firstName?: string, dedication?: string
   ) => void;
   clearCart: () => void;
 };
@@ -108,13 +109,13 @@ export default function CartProvider({
       const existing =
         currentItems.find(
           (current) =>
-            current.variantId === item.variantId && current.firstName === item.firstName
+            current.variantId === item.variantId && current.firstName === item.firstName && current.dedication === item.dedication
         );
 
       if (existing) {
         return currentItems.map((current) => {
           if (
-            current.variantId !== item.variantId || current.firstName !== item.firstName
+            current.variantId !== item.variantId || current.firstName !== item.firstName || current.dedication !== item.dedication
           ) {
             return current;
           }
@@ -142,22 +143,22 @@ export default function CartProvider({
     });
   }
 
-  function removeItem(variantId: number, firstName?: string) {
+  function removeItem(variantId: number, firstName?: string, dedication?: string) {
     setItems((currentItems) =>
       currentItems.filter(
         (item) =>
-          item.variantId !== variantId || item.firstName !== firstName
+          item.variantId !== variantId || item.firstName !== firstName || item.dedication !== dedication
       )
     );
   }
 
   function setQuantity(
     variantId: number,
-    quantity: number, firstName?: string
+    quantity: number, firstName?: string, dedication?: string
   ) {
     setItems((currentItems) =>
       currentItems.map((item) => {
-        if (item.variantId !== variantId || item.firstName !== firstName) {
+        if (item.variantId !== variantId || item.firstName !== firstName || item.dedication !== dedication) {
           return item;
         }
 

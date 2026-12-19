@@ -228,7 +228,7 @@ export default async function BusyBookPage() {
           <h2 style={{font:"normal 34px Georgia,serif",marginBottom:20}}>Avant de choisir</h2>
           {[
             ["Que vais-je recevoir ?", "Vous recevez chez vous un cahier papier de 28 activités avec ses pièces à manipuler. Tout se joue sur les pages du cahier."],
-            ["Puis-je ajouter un prénom ?", "Oui, pour 10 € de plus par exemplaire. Cochez « Ajouter un prénom » et vérifiez l’orthographe avant de commander. Pour deux prénoms différents, ajoutez chaque cahier séparément au panier."],
+            ["Que comprend la personnalisation ?", "Pour 10 € par exemplaire, le prénom figure sur la couverture, dans la lettre d’Ariam et sur le diplôme. Vous pouvez aussi ajouter une dédicace de 80 caractères maximum sur le diplôme. Pour des messages différents, ajoutez les cahiers séparément."],
             ["À partir de quel âge ?", "Dès 18 mois, avec un adulte. Commencez par une seule page et accompagnez votre enfant pendant la manipulation des pièces."],
             ["Quelle différence avec un imagier ?", "Dans un imagier classique, on pointe et on nomme les images. Ici, votre enfant déplace aussi les pièces pour les associer aux illustrations."],
             ["Combien coûte la livraison en France ?", "La livraison standard coûte 4,90 €. Elle est offerte dès 49 € d’achat. Le total est confirmé au paiement."],

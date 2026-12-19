@@ -444,6 +444,7 @@ export default function HomeCatalog({ prices, preview, catalog }: { catalog: Rec
                 label: "Paiement sécurisé",
                 href: "/paiement",
               },
+              { label: "Retours et rétractation", href: "/retours" },
             ]}
           />
 

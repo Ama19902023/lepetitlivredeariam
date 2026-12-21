@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { checkBotId } from "botid/server";
 
 const MAX_BODY_BYTES = 32_768;
 const LINK_PATTERN = /(?:\b(?:https?|ftp)\s*:|\bwww\.|\b(?:je-partage|dropshare)\s*\.\s*online\b)/i;
@@ -92,6 +93,14 @@ export async function POST(request: Request) {
   }
   if ([name, subject, orderNumber, message].some((value) => LINK_PATTERN.test(value.normalize("NFKC")))) {
     return fail("Pour votre sécurité, veuillez retirer les liens externes de votre message. Si nécessaire, écrivez-nous directement par e-mail.");
+  }
+
+  // Observe Basic checks before enforcing them, to avoid interrupting customer messages.
+  try {
+    const verification = await checkBotId({ advancedOptions: { checkLevel: "basic" } });
+    console.info("contact_botid", verification.isBot ? "bot" : "human");
+  } catch {
+    console.warn("contact_botid", "unavailable");
   }
 
   try {

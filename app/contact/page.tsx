@@ -26,6 +26,7 @@ export default function ContactPage() {
       subject: formData.get("subject"),
       orderNumber: formData.get("orderNumber"),
       message: formData.get("message"),
+      website: formData.get("website"),
     };
 
     try {
@@ -147,6 +148,12 @@ export default function ContactPage() {
               gap: "20px",
             }}
           >
+            <div hidden aria-hidden="true">
+              <label>
+                Laissez ce champ vide
+                <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
             <div
               style={{
                 display: "grid",
@@ -196,6 +203,7 @@ export default function ContactPage() {
 
               <textarea
                 name="message"
+                maxLength={4000}
                 required
                 rows={8}
                 style={{
@@ -209,6 +217,10 @@ export default function ContactPage() {
                 }}
               />
             </label>
+
+            <p style={{ margin: 0, fontSize: "13px", color: "#756359" }}>
+              Merci de ne pas inclure de liens externes dans votre message.
+            </p>
 
             {success && (
               <div
@@ -331,6 +343,7 @@ function Field({
         name={name}
         type={type}
         required={required}
+        maxLength={name === "email" ? 254 : name === "subject" ? 180 : name === "orderNumber" ? 100 : 120}
         style={{
           width: "100%",
           height: "50px",

@@ -95,12 +95,17 @@ export async function POST(request: Request) {
     return fail("Pour votre sécurité, veuillez retirer les liens externes de votre message. Si nécessaire, écrivez-nous directement par e-mail.");
   }
 
-  // Observe Basic checks before enforcing them, to avoid interrupting customer messages.
+  // Basic BotID is scoped to the contact form and runs before sending mail.
   try {
     const verification = await checkBotId({ advancedOptions: { checkLevel: "basic" } });
-    console.info("contact_botid", verification.isBot ? "bot" : "human");
+    if (verification.isBot) {
+      console.info("contact_botid", "blocked");
+      return fail("La vérification de sécurité a échoué. Rechargez la page pour réessayer ou contactez-nous directement par e-mail.", 403);
+    }
+    console.info("contact_botid", "human");
   } catch {
     console.warn("contact_botid", "unavailable");
+    return fail("La vérification de sécurité est temporairement indisponible. Réessayez dans quelques instants ou contactez-nous directement par e-mail.", 503);
   }
 
   try {
